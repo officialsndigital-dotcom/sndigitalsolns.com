@@ -193,7 +193,7 @@ for (const l of locations) {
     });
   });
   const alt = `S N Digital Solns has three teams: ${(Object.keys(verticals) as Vertical[]).map((v) => `${verticals[v].name} (${servicesFor(v).map((s) => s.short).join(", ")})`).join("; ")}.`;
-  write("company/three-teams.svg", frame("One partner for technology, demand and reputation", "Founded 2020 · Navi Mumbai", body, alt));
+  write("company/three-teams.svg", frame("One partner for technology, demand and reputation", "Founded 2020 · 72 people · 417+ websites · 580+ clients", body, alt));
 }
 
 console.log("graphics written to", OUT);
