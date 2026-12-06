@@ -199,7 +199,9 @@ export function AtAGlance({
   facts,
   toc,
   tocTitle = "In this article",
+  graphic,
 }: {
+  graphic?: { src: string; alt: string; caption: string };
   question: string;
   answer: string;
   facts?: readonly string[];
@@ -237,6 +239,13 @@ export function AtAGlance({
             </nav>
           ) : null}
         </div>
+        {graphic ? (
+          <figure className="mx-auto mt-8 max-w-4xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={graphic.src} alt={graphic.alt} width={1200} height={675} loading="eager" decoding="async" className="h-auto w-full rounded-[var(--radius-card)] border border-line" />
+            <figcaption className="mt-2 text-center text-sm text-muted">{graphic.caption}</figcaption>
+          </figure>
+        ) : null}
       </div>
     </section>
   );

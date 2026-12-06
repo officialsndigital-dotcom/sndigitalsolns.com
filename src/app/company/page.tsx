@@ -3,6 +3,7 @@ import { AtAGlance, CtaBand, PageHero, StatsStrip } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section } from "@/components/ui";
 import { companyFacts, founder, site } from "@/lib/site";
+import { companyGraphic } from "@/lib/graphics";
 
 export const metadata = pageMetadata({
   title: "About the Company",
@@ -25,6 +26,7 @@ export default function CompanyPage() {
         question={`What is ${site.shortName}?`}
         answer={`${site.name} is a software development, digital marketing and PR company founded in ${site.founded} by ${founder.name} and headquartered in CBD Belapur, Navi Mumbai. One team builds websites and software, generates demand and runs PR for clients in India and abroad.`}
         facts={companyFacts}
+        graphic={companyGraphic}
       />
       <Section>
         <StatsStrip />

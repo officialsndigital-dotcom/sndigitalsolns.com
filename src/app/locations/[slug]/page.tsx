@@ -6,6 +6,7 @@ import { getLocation, locations } from "@/content/locations";
 import { getServiceByKey } from "@/content/services";
 import { companyFacts, CTA, offices, site } from "@/lib/site";
 import Link from "next/link";
+import { locationGraphic } from "@/lib/graphics";
 
 export function generateStaticParams() {
   return locations.map((l) => ({ slug: l.slug }));
@@ -42,6 +43,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         question={`Does ${site.shortName} work with businesses in ${l.city}?`}
         answer={`Yes. ${site.shortName} is a software development, digital marketing and PR company that serves ${l.city} businesses ${l.hasOffice ? `from its ${hq.name} ${hq.kind.toLowerCase()}` : "remotely from India"}, with ${l.services.length} services tailored to the local market. ${l.presence}`}
         facts={[`${l.services.length} services offered in ${l.city}`, ...(l.portfolioHosts?.length ? [`${l.portfolioHosts.length} websites delivered in ${l.country}`] : []), ...companyFacts]}
+        graphic={locationGraphic(l.slug, l.city, l.services.map((x) => getServiceByKey(x.key)?.name).filter((n): n is string => Boolean(n)))}
       />
 
       <Section>

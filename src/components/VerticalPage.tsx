@@ -5,6 +5,7 @@ import { companyFacts, CTA, marketingFacts, marketingStats, site, stats } from "
 import { AtAGlance, CaseStudyCard, CtaBand, PageHero, ProcessSteps, ServiceCard, StatsStrip } from "./blocks";
 import { FaqSection } from "./seo";
 import { ButtonLink, Section, SectionHead } from "./ui";
+import { hubGraphic } from "@/lib/graphics";
 
 const processes: Record<Vertical, Step[]> = {
   development: [
@@ -73,6 +74,7 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
         question={`What do ${site.shortName}'s ${label} services cover?`}
         answer={answer}
         facts={[`${list.length} ${label} services`, ...(vertical === "marketing" ? marketingFacts : []), ...companyFacts]}
+        graphic={hubGraphic(vertical, v.name, list.map((s) => s.short))}
       />
 
       {vertical !== "pr" && (
