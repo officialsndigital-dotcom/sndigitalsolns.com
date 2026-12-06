@@ -46,7 +46,7 @@ export function Header() {
                 </Link>
                 {item.groups && (
                   <div data-megamenu className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <div className={`flex gap-8 rounded-xl border border-line bg-white p-6 shadow-xl ${item.feature ? "w-[760px]" : "w-[340px]"}`}>
+                    <div className={`flex gap-8 rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-xl ${item.feature ? "w-[760px]" : "w-[340px]"}`}>
                       <div className={`grid flex-1 gap-6 ${item.groups.length > 1 ? "grid-cols-2" : ""}`}>
                         {item.groups.map((g, gi) => (
                           <div key={gi}>

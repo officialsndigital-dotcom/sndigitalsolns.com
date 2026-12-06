@@ -29,7 +29,7 @@ export default function ProductsPage() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
           {products.map((p) => (
-            <Link key={p.slug} href={`/products/${p.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-8 hover:border-navy-600 hover:shadow-lg">
+            <Link key={p.slug} href={`/products/${p.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-8 hover:border-navy-600">
               <p className="eyebrow">{p.category}</p>
               <h2 className="mt-2 text-3xl font-extrabold text-navy-900">{p.name}</h2>
               <p className="mt-3 flex-1 text-lg leading-relaxed text-muted">{p.hero}</p>

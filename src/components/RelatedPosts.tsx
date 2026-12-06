@@ -84,7 +84,7 @@ export async function RelatedPosts({ categories, excludeSlug, seed, title = "Rel
           <Link
             key={p.slug}
             href={`/blog/${p.slug}/`}
-            className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600 hover:shadow-lg"
+            className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600"
           >
             <p className="eyebrow">
               {p.categories[0] ?? "Article"} · {fmt(p.date)}

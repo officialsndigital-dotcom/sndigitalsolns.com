@@ -82,7 +82,7 @@ export async function BlogIndex({ page }: { page: number }) {
           <>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((p, i) => (
-                <Link key={p.slug} href={`/blog/${p.slug}/`} className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white hover:border-navy-600 hover:shadow-lg">
+                <Link key={p.slug} href={`/blog/${p.slug}/`} className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white hover:border-navy-600">
                   {p.image && (
                     // eslint-disable-next-line @next/next/no-img-element -- WordPress media host varies by install
                     // The generated cover art is 1200x630 (not 16:9); matching the box to that

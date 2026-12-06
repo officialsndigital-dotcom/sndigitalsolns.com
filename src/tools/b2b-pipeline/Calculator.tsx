@@ -59,7 +59,7 @@ export function Calculator({ siteUrl, consultationHref }: { siteUrl: string; con
 
   return (
     <div>
-      <form onSubmit={onCalculate} noValidate className="rounded-2xl border border-line bg-white p-6 md:p-8">
+      <form onSubmit={onCalculate} noValidate className="rounded-[var(--radius-card)] border border-line bg-white p-6 md:p-8">
         <div role="tablist" aria-label="Calculator mode" className="mb-6 inline-flex rounded-lg bg-mist p-1">
           {(["quick", "audit"] as Mode[]).map((m) => (
             <button
@@ -161,7 +161,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
   return (
     <div className="mt-10 space-y-8" aria-live="polite">
       <div className="grid gap-5 md:grid-cols-[1fr_2fr]">
-        <div className="rounded-2xl bg-navy-900 p-6 text-white">
+        <div className="rounded-[var(--radius-card)] bg-navy-900 p-6 text-white">
           <p className="text-sm font-bold uppercase tracking-wider text-amber-300">Pipeline health</p>
           <p className="mt-2 font-[family-name:var(--font-display)] text-6xl font-bold">
             {result.health.total}
@@ -171,7 +171,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
             Main bottleneck: <strong className="text-white">{AREA_LABELS[rec.area]}</strong>
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-white p-6">
+        <dl className="grid grid-cols-2 gap-4 rounded-[var(--radius-card)] border border-line bg-white p-6">
           <div>
             <dt className="text-sm text-muted">Expected revenue at current activity</dt>
             <dd className="text-2xl font-extrabold text-navy-900">{money(result.expectedRevenue, currency)}</dd>
@@ -196,7 +196,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
         </dl>
       </div>
 
-      <div className="rounded-2xl border border-line bg-white p-6">
+      <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
         <h2 className="text-xl font-extrabold">What you need each month</h2>
         <ul className="mt-5 space-y-4">
           {stages.map((s) => (
@@ -219,7 +219,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-white p-6">
+        <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
           <h2 className="text-xl font-extrabold">Health score breakdown</h2>
           <ul className="mt-4 space-y-2">
             {(Object.keys(result.health.parts) as (keyof typeof result.health.parts)[]).map((a) => (
@@ -231,7 +231,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
           </ul>
           {mode === "quick" && <p className="mt-4 text-sm text-muted">Quick mode uses planning assumptions for conversion rates, so rate scores show 100. Run the full audit for a real picture.</p>}
         </div>
-        <div className="rounded-2xl border border-line bg-white p-6">
+        <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
           <h2 className="text-xl font-extrabold">Scenarios</h2>
           <table className="mt-4 w-full text-left text-sm">
             <thead className="text-muted">
@@ -255,7 +255,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
         </div>
       </div>
 
-      <div className="rounded-2xl border-2 border-amber-500 bg-white p-6 md:p-8">
+      <div className="rounded-[var(--radius-card)] bg-mist p-6 md:p-8">
         <p className="eyebrow">Recommendation</p>
         <h2 className="mt-2 text-2xl font-extrabold text-navy-900">{rec.headline}</h2>
         <p className="mt-3 text-lg text-muted">{rec.detail}</p>
@@ -264,7 +264,7 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
             <li key={a}>{a}</li>
           ))}
         </ul>
-        <div className="mt-6 rounded-xl bg-mist p-5">
+        <div className="mt-6 rounded-[var(--radius-card)] bg-white p-5">
           <p className="font-bold">How we can help: {rec.service.name}</p>
           <p className="mt-1 text-muted">{rec.service.pitch}</p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -337,7 +337,7 @@ function ReportForm({ input, result, currency, siteUrl }: { input: PipelineInput
 
   if (state === "done") {
     return (
-      <div role="status" className="rounded-2xl bg-navy-900 p-6 text-white md:p-8">
+      <div role="status" className="rounded-[var(--radius-card)] bg-navy-900 p-6 text-white md:p-8">
         <h2 className="text-2xl font-extrabold">Your report is downloading.</h2>
         <p className="mt-2 text-navy-100">We have also saved a copy so we can discuss it with you if you book a consultation.</p>
       </div>
@@ -345,7 +345,7 @@ function ReportForm({ input, result, currency, siteUrl }: { input: PipelineInput
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-2xl bg-navy-900 p-6 text-white md:p-8">
+    <form onSubmit={onSubmit} noValidate className="relative rounded-[var(--radius-card)] bg-navy-900 p-6 text-white md:p-8">
       <h2 className="text-2xl font-extrabold">Get your full report as a PDF</h2>
       <p className="mt-2 text-navy-100">Includes your inputs, funnel gaps, scenarios, health score breakdown and recommendations.</p>
       <div className="mt-5 grid gap-4 md:grid-cols-2">

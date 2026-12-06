@@ -56,7 +56,7 @@ export default function CaseStudiesPage() {
                     href={a.video}
                     target="_blank"
                     rel="noopener"
-                    className="lift group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6"
+                    className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600"
                   >
                     <p className="eyebrow">{a.role}</p>
                     <h4 className="mt-1 text-lg font-extrabold leading-snug text-navy-900">{a.name}</h4>

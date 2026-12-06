@@ -65,7 +65,7 @@ export function SectionHead({ eyebrow, title, intro, center, className = "" }: {
 
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`lift rounded-[var(--radius-card)] border border-line bg-white p-6 ${className}`}>{children}</div>;
+  return <div className={`rounded-[var(--radius-card)] border border-line bg-white p-6 ${className}`}>{children}</div>;
 }
 
 export function Check() {
