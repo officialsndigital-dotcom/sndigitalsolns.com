@@ -7,6 +7,7 @@ import { getProduct, products } from "@/content/products";
 import { CTA, site } from "@/lib/site";
 import { midCase } from "@/lib/text";
 import Link from "next/link";
+import { productGraphic } from "@/lib/graphics";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -48,6 +49,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           ...(p.facts ?? []).map((f) => `${f.label}: ${f.value}`),
           `Offered by ${site.shortName}, founded in ${site.founded}`,
         ]}
+        graphic={productGraphic(p.slug, p.name, p.modules.map((m) => m.group))}
       />
 
       <Section>

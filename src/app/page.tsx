@@ -8,6 +8,7 @@ import { products } from "@/content/products";
 import { getServiceByKey, servicesFor, verticals } from "@/content/services";
 import type { Service, Vertical } from "@/content/types";
 import { companyFacts, CTA, founder, markets, marketingFacts, marketingStats, offices, site } from "@/lib/site";
+import { companyGraphic } from "@/lib/graphics";
 
 export const metadata = pageMetadata({
   title: "Software Development, Digital Marketing & PR Company",
@@ -117,6 +118,7 @@ export default function Home() {
         question={`What does ${site.shortName} do?`}
         answer={`${site.name} is a software development, digital marketing and PR company founded in ${site.founded} by ${founder.name} and headquartered in Navi Mumbai. One team builds websites, apps and business software, generates B2B leads and sales through paid and organic marketing, and earns press coverage and recognition for its clients.`}
         facts={[...companyFacts, ...marketingFacts]}
+        graphic={companyGraphic}
       />
 
       <Section>

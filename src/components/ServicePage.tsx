@@ -8,6 +8,7 @@ import { AtAGlance, CtaBand, IndustryChips, PageHero, ProcessSteps, RelatedCaseS
 import { RelatedPosts } from "./RelatedPosts";
 import { FaqSection, JsonLd } from "./seo";
 import { CheckList, Section, SectionHead } from "./ui";
+import { serviceGraphic } from "@/lib/graphics";
 
 export function ServicePage({ service }: { service: Service }) {
   const v = verticals[service.vertical];
@@ -40,7 +41,7 @@ export function ServicePage({ service }: { service: Service }) {
         secondary={{ href: service.vertical === "development" ? "/portfolio/" : "/case-studies/", label: CTA.work }}
       />
 
-      <AtAGlance question={`What is ${mid(service.name)} at ${site.shortName}?`} answer={answer} facts={facts} />
+      <AtAGlance question={`What is ${mid(service.name)} at ${site.shortName}?`} answer={answer} facts={facts} graphic={serviceGraphic(service)} />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
