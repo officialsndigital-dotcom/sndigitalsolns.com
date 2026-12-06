@@ -19,7 +19,7 @@ export const mainNav: NavItem[] = [
       { title: "Build", links: serviceLinks(["development/website-development", "development/ecommerce-development", "development/mobile-app-development", "development/ui-ux-design"]) },
       { title: "Systems", links: serviceLinks(["development/custom-software-development", "development/web-application-development", "development/saas-development", "development/crm-erp-development", "development/ai-automation", "development/api-integration"]) },
     ],
-    feature: { title: "417+ websites · 74+ applications", text: "11+ years of development experience with a 72-person technology team.", href: "/portfolio/", cta: "View Our Portfolio" },
+    feature: { title: "417+ websites · 74+ applications", text: "A 72-person technology team with 11+ years of combined experience.", href: "/portfolio/", cta: "View Our Portfolio" },
   },
   {
     label: "Marketing",

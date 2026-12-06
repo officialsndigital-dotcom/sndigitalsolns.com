@@ -32,7 +32,7 @@ export const verticals: Record<
     cta: "Discuss Your Project",
     metaTitle: "Software Development Company | Websites, Apps, SaaS & ERP",
     metaDescription:
-      "Websites, web apps, mobile apps, SaaS, CRM, ERP and AI automation. 11+ years, 72 technology professionals, 417+ websites and 74+ applications developed.",
+      "Websites, web apps, mobile apps, SaaS, CRM, ERP and AI automation. Founded 2020, 72 technology professionals, 417+ websites and 74+ applications developed.",
   },
   marketing: {
     name: "Marketing",

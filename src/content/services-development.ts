@@ -11,7 +11,7 @@ const buildProcess: Step[] = [
 ];
 
 const devProof = [
-  "11+ years of development experience across websites, applications, SaaS, ERP, CRM and custom software.",
+  "11+ years of combined team development experience across websites, applications, SaaS, ERP, CRM and custom software.",
   "A team of 72 developers and technology professionals covering frontend, backend, mobile, database, UI/UX, integration and testing.",
 ];
 
@@ -423,7 +423,7 @@ export const developmentServices: Service[] = [
     whyUs: [
       "AI and automation are a dedicated capability in our 72-person technology team.",
       "We build the surrounding systems too, so automation is connected to your CRM, ERP and applications rather than bolted on.",
-      "11+ years of development experience across business software.",
+      "11+ years of combined team development experience across business software.",
     ],
     industries: ["it-services", "saas-technology", "education", "real-estate"],
     related: ["development/api-integration", "development/crm-erp-development", "development/custom-software-development", "marketing/crm-marketing-automation"],
@@ -469,7 +469,7 @@ export const developmentServices: Service[] = [
     whyUs: [
       "API and integration is a dedicated function in our technology team.",
       "Integration experience across applications, payment systems and existing business platforms.",
-      "11+ years of development experience.",
+      "11+ years of combined team development experience.",
     ],
     industries: ["ecommerce-retail", "saas-technology", "it-services"],
     related: ["development/ai-automation", "development/crm-erp-development", "development/web-application-development", "development/ecommerce-development"],
