@@ -78,7 +78,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
             <CheckList
               items={[
                 "One team for websites and software, marketing and PR.",
-                "11+ years of development experience and 72 technology professionals.",
+                "72 technology professionals with 11+ years of combined development experience.",
                 "417+ websites and 74+ applications developed, for 580+ clients.",
                 "Weekly reporting on enquiries, meetings and sales, not just clicks.",
                 "No guaranteed rankings or results. We agree realistic targets first.",

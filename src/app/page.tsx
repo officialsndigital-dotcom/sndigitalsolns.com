@@ -13,7 +13,7 @@ import { companyGraphic } from "@/lib/graphics";
 export const metadata = pageMetadata({
   title: "Software Development, Digital Marketing & PR Company",
   description:
-    "Software development, digital marketing and PR company in Navi Mumbai: websites, apps, SaaS, B2B lead generation and PR. 11+ years, 417+ websites built.",
+    "Software development, digital marketing and PR company in Navi Mumbai: websites, apps, SaaS, B2B lead generation and PR. Founded 2020, 417+ websites built.",
   path: "/",
 });
 
@@ -81,7 +81,7 @@ export default function Home() {
               We build the technology, generate the demand and build the credibility.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100 md:text-xl">
-              Software and website development, B2B lead generation and performance marketing, and PR, from one team with 11+ years of experience.
+              Software and website development, B2B lead generation and performance marketing, and PR, from one team founded in 2020 whose members bring 11+ years of combined experience.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/book-consultation/" track="cta_click">
@@ -216,7 +216,7 @@ export default function Home() {
         <CheckList
           columns={2}
           items={[
-            "11+ years of development experience and 72 technology professionals.",
+            "72 technology professionals with 11+ years of combined development experience.",
             "417+ websites and 74+ applications developed, for 580+ clients.",
             "Our own SaaS products, ACADMiN and eRatna, built and supported in-house.",
             "Clients in India, the Middle East, North America, Europe and beyond.",
@@ -235,7 +235,7 @@ export default function Home() {
           />
           <div className="space-y-5 text-lg leading-relaxed text-muted">
             <p>
-              {site.name} is headquartered in CBD Belapur, Navi Mumbai. Our development team brings 11+ years of experience and 72 technology
+              {site.name} is headquartered in CBD Belapur, Navi Mumbai. Our development team brings 11+ years of combined experience and 72 technology
               professionals, and has delivered 417+ websites and 74+ applications for 580+ clients in India and in markets including {listOf([...markets])}.
             </p>
             <p>
