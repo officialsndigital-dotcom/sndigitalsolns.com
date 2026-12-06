@@ -17,6 +17,12 @@ const nextConfig = {
     // Keeps `next build` from stopping to recommend a security upgrade that
     // has already been applied.
     agentUpgrade: "security",
+    // The WordPress API shares a small shared-hosting server (and its database
+    // connection limit) with this build. At the default 44 workers it answered
+    // part of the prerender burst with HTTP 500, so keep the build gentle.
+    cpus: 2,
+    staticGenerationMaxConcurrency: 2,
+    staticGenerationRetryCount: 3,
   },
   /**
    * The WordPress site this one replaces was built on an off-the-shelf theme and

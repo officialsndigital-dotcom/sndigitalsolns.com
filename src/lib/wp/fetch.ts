@@ -18,17 +18,32 @@
  */
 const isRetryable = (status: number) => [403, 408, 429].includes(status) || status >= 500;
 
+/** At most this many WordPress requests in flight per process. */
+const MAX_IN_FLIGHT = 3;
+let inFlight = 0;
+const waiting: (() => void)[] = [];
+async function limited<T>(run: () => Promise<T>): Promise<T> {
+  if (inFlight >= MAX_IN_FLIGHT) await new Promise<void>((r) => waiting.push(r));
+  inFlight++;
+  try {
+    return await run();
+  } finally {
+    inFlight--;
+    waiting.shift()?.();
+  }
+}
+
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
 export async function fetchWp(
   url: string,
-  { delaysMs = [500, 1500, 4000], fetchImpl = fetch as FetchLike } = {},
+  { delaysMs = [1000, 3000, 8000, 15000], fetchImpl = fetch as FetchLike } = {},
 ): Promise<Response | null> {
   let lastError: unknown;
   for (let attempt = 0; attempt <= delaysMs.length; attempt++) {
     if (attempt > 0) await new Promise((r) => setTimeout(r, delaysMs[attempt - 1]));
     try {
-      const res = await fetchImpl(url, { headers: { Accept: "application/json" } });
+      const res = await limited(() => fetchImpl(url, { headers: { Accept: "application/json" } }));
       if (res.ok) return res;
       if (!isRetryable(res.status)) return null;
       lastError = new Error(`HTTP ${res.status}`);
