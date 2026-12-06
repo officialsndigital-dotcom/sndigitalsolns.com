@@ -1,6 +1,7 @@
 "use cache";
 
 import { cacheLife } from "next/cache";
+import { fetchWp } from "./fetch";
 
 // Blog posts come from WordPress (the CMS) through its REST API. WORDPRESS_URL is
 // the WordPress install, e.g. https://cms.sndigitalsolns.com. Without it the blog is empty.
@@ -78,17 +79,13 @@ async function wpRaw<T>(path: string): Promise<{ items: T[]; totalPages: number;
   const url = base();
   const empty = { items: [] as T[], totalPages: 0, total: 0 };
   if (!url) return empty;
-  try {
-    const res = await fetch(`${url}/wp-json/wp/v2/${path}`, { headers: { Accept: "application/json" } });
-    if (!res.ok) return empty;
-    return {
-      items: (await res.json()) as T[],
-      totalPages: Number(res.headers.get("x-wp-totalpages") ?? 0),
-      total: Number(res.headers.get("x-wp-total") ?? 0),
-    };
-  } catch {
-    return empty;
-  }
+  const res = await fetchWp(`${url}/wp-json/wp/v2/${path}`);
+  if (!res) return empty;
+  return {
+    items: (await res.json()) as T[],
+    totalPages: Number(res.headers.get("x-wp-totalpages") ?? 0),
+    total: Number(res.headers.get("x-wp-total") ?? 0),
+  };
 }
 
 async function wp(path: string): Promise<WpPost[]> {
