@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section } from "@/components/ui";
 import { products } from "@/content/products";
-import { CTA } from "@/lib/site";
+import { CTA, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Our Products | ACADMiN Education ERP & eRatna Jewellery ERP",
@@ -20,6 +20,11 @@ export default function ProductsPage() {
         title="Software products we build and support"
         lead="Alongside client work, we build our own SaaS products for industries we know well."
         primary={{ href: "/book-demo/", label: CTA.demo }}
+      />
+      <AtAGlance
+        question={`Which software products does ${site.shortName} offer?`}
+        answer={`${site.shortName} offers ${products.length} SaaS products alongside its client work: ${products.map((p) => `${p.name}, ${p.category.charAt(0).toLowerCase()}${p.category.slice(1)}`).join("; and ")}. Each one comes with setup, data migration, training and ongoing support.`}
+        facts={products.map((p) => `${p.name}: ${p.modules.reduce((n, m) => n + m.items.length, 0)} features across ${p.modules.length} module groups`)}
       />
       <Section>
         <div className="grid gap-6 md:grid-cols-2">

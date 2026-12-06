@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { Byline } from "@/components/Byline";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { Section } from "@/components/ui";
 import { getAuthor } from "@/content/authors";
 import { RelatedPosts } from "@/components/RelatedPosts";
 import { JsonLd, pageMetadata } from "@/components/seo";
 import { site } from "@/lib/site";
 import { getPost, getPosts } from "@/lib/wp/posts";
-import { blogSeo } from "@/lib/wp/seo-meta";
+import { blogSeo, withHeadingIds } from "@/lib/wp/seo-meta";
 
 export async function generateStaticParams() {
   // The most recent posts are prerendered; older ones are generated on request,
@@ -34,6 +34,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   if (!p) notFound();
   const author = getAuthor(p.authorId);
   const seo = blogSeo(p);
+  const { html, headings } = withHeadingIds(p.content);
   return (
     <>
       <PageHero
@@ -45,10 +46,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         title={p.title}
         lead={p.excerpt}
       />
+      <AtAGlance question="The short answer" answer={seo.description} toc={headings.length >= 3 ? headings : undefined} />
       <article className="container-site py-12 md:py-16">
         <Byline author={author} published={p.date} modified={p.modified} />
         {/* WordPress content is authored by the company's own editors. */}
-        <div className="prose-site mx-auto mt-8 max-w-3xl text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: p.content }} />
+        <div className="prose-site mx-auto mt-8 max-w-3xl text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />
       </article>
       <Section tone="mist">
         <RelatedPosts categories={p.categories} excludeSlug={p.slug} />

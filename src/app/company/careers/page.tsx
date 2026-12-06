@@ -4,7 +4,7 @@ import { pageMetadata } from "@/components/seo";
 import { CheckList, Section, SectionHead } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "Careers",
+  title: "Careers in Development, Marketing & PR",
   description: "Work with S N Digital Solns across software development, digital marketing and PR, from our Navi Mumbai office.",
   path: "/company/careers/",
 });

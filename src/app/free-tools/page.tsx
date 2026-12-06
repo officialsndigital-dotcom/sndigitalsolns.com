@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section } from "@/components/ui";
 import { tools } from "@/tools/registry";
@@ -14,6 +14,11 @@ export default function FreeToolsPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Free Tools", href: "/free-tools/" }]} eyebrow="Free tools" title="Free tools for planning growth" lead="Practical calculators that show you the numbers behind your goals. No sign-up needed to see your results." />
+      <AtAGlance
+        question="What do these free tools do?"
+        answer={`The free tools are calculators that work backwards from a revenue target to the pipeline, meetings and daily activity needed to hit it. There ${tools.length === 1 ? "is 1 tool" : `are ${tools.length} tools`} today, each free to use with no sign-up needed to see your results.`}
+        facts={[`${tools.length} free calculator${tools.length === 1 ? "" : "s"} available`, "Results shown instantly in the browser", "Optional PDF report of your numbers", "Built by the S N Digital Solns B2B growth team"]}
+      />
       <Section>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {tools.map((t) => (

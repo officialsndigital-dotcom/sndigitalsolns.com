@@ -1,9 +1,9 @@
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Section, SectionHead } from "@/components/ui";
 import Link from "next/link";
 import { locations } from "@/content/locations";
-import { markets, offices } from "@/lib/site";
+import { companyFacts, markets, offices, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Global Presence",
@@ -22,6 +22,11 @@ export default function GlobalPage() {
         eyebrow="Global presence"
         title="Based in India, working worldwide"
         lead="Our teams work from India with clients across the Middle East, North America, Europe, Africa and Australia."
+      />
+      <AtAGlance
+        question={`Where is ${site.shortName} based?`}
+        answer={`${site.shortName} is headquartered in CBD Belapur, Navi Mumbai, India, with postal offices in Florida, USA and Ontario, Canada. We serve clients across India and in ${markets.length} international markets.`}
+        facts={[`${offices.length} offices`, `${markets.length} international markets: ${markets.join(", ")}`, ...companyFacts]}
       />
       <Section>
         <SectionHead eyebrow="Offices" title="Where to find us" intro="Delivery runs from our head office in Navi Mumbai. The Florida and Ontario addresses are postal offices, which give clients in North America a local address and a local number to call rather than a staffed office." />

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CaseStudyCard, CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CaseStudyCard, CtaBand, PageHero } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section, SectionHead } from "@/components/ui";
 import { getCaseStudy, publishedCaseStudies } from "@/content/case-studies";
-import { CTA } from "@/lib/site";
+import { companyFacts, CTA, marketingFacts } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Case Studies | Lead Generation & Ads Results",
@@ -26,6 +26,11 @@ export default function CaseStudiesPage() {
         lead="Every figure on these pages comes from a client dashboard or our own records. Clients are described by industry until they approve being named."
         primary={{ href: "/book-consultation/", label: CTA.consultation }}
         secondary={{ href: "/portfolio/", label: CTA.portfolio }}
+      />
+      <AtAGlance
+        question="What results have S N Digital Solns clients seen?"
+        answer={`These case studies are ${publishedCaseStudies.length} campaigns we ran for clients and for ourselves, each with the measured results taken from the live ad or outreach dashboard and dated. Clients are anonymous unless they agreed to be named.`}
+        facts={[`${publishedCaseStudies.length} published case studies`, ...marketingFacts, ...companyFacts.slice(0, 2)]}
       />
       <Section>
         <SectionHead eyebrow="B2B lead generation" title="Sales conversations" />

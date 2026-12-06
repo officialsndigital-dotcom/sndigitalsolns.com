@@ -22,6 +22,13 @@ export default function BookDemoPage() {
           <p className="eyebrow mb-3">Product demo</p>
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">{CTA.demo}</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">Tell us which product and what you need it to do. We will tailor the demo to your workflow.</p>
+          <h2 className="mt-8 text-xl font-extrabold text-navy-900">What happens in a product demo?</h2>
+          <p className="mt-3 leading-relaxed text-muted">
+            A product demo is a live, one-to-one walkthrough of {products.map((p) => p.name).join(" or ")} with our team, shaped around the
+            workflow you describe in the form. You pick a time after sending it. The call covers the modules you care about, how your existing data moves across,
+            how your staff are trained, and what support looks like after go-live. There is no charge and no obligation, and pricing is shared once we
+            understand your requirement.
+          </p>
           <div className="mt-8">
             <CheckList items={["A walkthrough of the modules that matter to you", "Answers on setup, migration and training", "Pricing and next steps, once we understand your requirement"]} />
           </div>

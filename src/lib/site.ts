@@ -146,3 +146,20 @@ export const CTA = {
   pr: "Discuss Your PR Goals",
   demo: "Book a Demo",
 } as const;
+
+/**
+ * Company figures in sentence form, for the "At a glance" blocks that open
+ * service, industry, location and hub pages. Built only from the verified
+ * figures above, so there is one place to change them.
+ */
+export const companyFacts = [
+  `Founded in ${site.founded}, head office in CBD Belapur, Navi Mumbai`,
+  `${stats[1].value} ${stats[1].label.toLowerCase()} on the team`,
+  `${stats[2].value} websites and ${stats[3].value} applications developed`,
+  `${stats[4].value} clients served across India and ${markets.length} international markets`,
+] as const;
+
+export const marketingFacts = [
+  `${marketingStats[0].value} in ad spend managed`,
+  `${marketingStats[1].value} in client revenue generated`,
+] as const;

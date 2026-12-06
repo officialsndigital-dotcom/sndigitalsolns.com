@@ -1,9 +1,9 @@
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { pageMetadata } from "@/components/seo";
 import { Section } from "@/components/ui";
 import { portfolio, portfolioCategories } from "@/content/portfolio";
-import { CTA } from "@/lib/site";
+import { companyFacts, CTA, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Website Development Portfolio",
@@ -20,6 +20,11 @@ export default function PortfolioPage() {
         title="Websites we have delivered"
         lead={`A selection of ${portfolio.length} live websites from our 417+ delivered projects, grouped by industry.`}
         primary={{ href: "/book-consultation/?service=website-development", label: CTA.development }}
+      />
+      <AtAGlance
+        question="What websites has S N Digital Solns built?"
+        answer={`This portfolio is a selection of ${portfolio.length} live websites built by ${site.shortName} for businesses in India and abroad, grouped by industry. Every screenshot links to the live site, so you can check the work yourself.`}
+        facts={[`${portfolio.length} live client websites shown`, ...companyFacts]}
       />
       <Section>
         <PortfolioGrid items={portfolio} categories={portfolioCategories} />

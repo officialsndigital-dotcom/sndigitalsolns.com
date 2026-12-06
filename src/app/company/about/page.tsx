@@ -1,11 +1,11 @@
-import { CtaBand, PageHero, StatsStrip } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero, StatsStrip } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import Image from "@/components/Img";
 import { CheckList, Section, SectionHead } from "@/components/ui";
-import { founder, markets, site, teamPhotos } from "@/lib/site";
+import { companyFacts, founder, markets, site, teamPhotos } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us: Founder, Team and Story",
   description: "S N Digital Solns was founded in 2020 and builds websites, software and SaaS, generates B2B demand and builds brand visibility. 72 professionals, 580+ clients.",
   path: "/company/about/",
 });
@@ -21,6 +21,11 @@ export default function AboutPage() {
         eyebrow="About us"
         title="We help businesses build, grow and be heard"
         lead="S N Digital Solns Pvt. Ltd. brings software development, digital marketing and public relations together in one team, so the technology, the demand and the credibility a business needs are planned together."
+      />
+      <AtAGlance
+        question={`Who is ${site.shortName}?`}
+        answer={`${site.name} is a software development, digital marketing and PR company founded in ${site.founded} by ${founder.name}, ${founder.role}. It is headquartered in CBD Belapur, Navi Mumbai, and one team builds websites and software, generates demand and runs PR for clients in India and abroad.`}
+        facts={companyFacts}
       />
       <Section>
         <StatsStrip />
@@ -51,6 +56,7 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[320px_1fr] lg:items-start">
           <figure className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-mist">
             <Image
+            loading="eager"
               src={founder.photo}
               alt={`${founder.name}, ${founder.role} of ${site.name}`}
               width={900}

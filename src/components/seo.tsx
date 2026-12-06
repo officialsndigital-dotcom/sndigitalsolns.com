@@ -18,8 +18,11 @@ export function pageMetadata({
   noindex?: boolean;
 }): Metadata {
   const url = new URL(path, site.url).toString();
+  // The layout appends " | S N Digital Solns". When that would push the title
+  // past the ~60 characters a results page shows, the page title stands alone.
+  const suffixed = `${title} | ${site.shortName}`;
   return {
-    title,
+    title: suffixed.length > 60 || title.includes(site.shortName) ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: site.shortName, type: "website", locale: "en_IN", images: [OG_IMAGE] },

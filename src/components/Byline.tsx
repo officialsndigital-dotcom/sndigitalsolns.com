@@ -23,6 +23,9 @@ export function Byline({ author, published, modified }: { author: Author; publis
           alt={author.name}
           width={96}
           height={96}
+          // The first image on a post: loading it eagerly costs one small file
+          // and keeps it out of the "lazy first image" warnings.
+          loading="eager"
           className="h-12 w-12 shrink-0 rounded-full object-cover"
         />
       )}

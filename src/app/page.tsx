@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, ServiceCard, StatsStrip } from "@/components/blocks";
+import { AtAGlance, CtaBand, ServiceCard, StatsStrip } from "@/components/blocks";
 import { FaqSection, JsonLd, localBusinessJsonLd, pageMetadata } from "@/components/seo";
 import { Arrow, ButtonLink, CheckList, Section, SectionHead } from "@/components/ui";
 import { publishedCaseStudies } from "@/content/case-studies";
@@ -7,7 +7,7 @@ import { industries } from "@/content/industries";
 import { products } from "@/content/products";
 import { getServiceByKey, servicesFor, verticals } from "@/content/services";
 import type { Service, Vertical } from "@/content/types";
-import { CTA, markets, marketingStats, offices, site } from "@/lib/site";
+import { companyFacts, CTA, founder, markets, marketingFacts, marketingStats, offices, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Software Development, Digital Marketing & PR Company",
@@ -112,6 +112,12 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <AtAGlance
+        question={`What does ${site.shortName} do?`}
+        answer={`${site.name} is a software development, digital marketing and PR company founded in ${site.founded} by ${founder.name} and headquartered in Navi Mumbai. One team builds websites, apps and business software, generates B2B leads and sales through paid and organic marketing, and earns press coverage and recognition for its clients.`}
+        facts={[...companyFacts, ...marketingFacts]}
+      />
 
       <Section>
         <StatsStrip />
