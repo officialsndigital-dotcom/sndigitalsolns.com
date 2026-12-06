@@ -2,8 +2,9 @@ import { buyerIntent, costFaq } from "@/content/buyer-faqs";
 import { postCategoriesFor } from "@/content/post-categories";
 import { serviceKey, verticals } from "@/content/services";
 import type { Service } from "@/content/types";
-import { CTA, site } from "@/lib/site";
-import { CtaBand, IndustryChips, PageHero, ProcessSteps, RelatedCaseStudies, RelatedServices } from "./blocks";
+import { midCase } from "@/lib/text";
+import { companyFacts, CTA, marketingFacts, site } from "@/lib/site";
+import { AtAGlance, CtaBand, IndustryChips, PageHero, ProcessSteps, RelatedCaseStudies, RelatedServices } from "./blocks";
 import { RelatedPosts } from "./RelatedPosts";
 import { FaqSection, JsonLd } from "./seo";
 import { CheckList, Section, SectionHead } from "./ui";
@@ -14,6 +15,17 @@ export function ServicePage({ service }: { service: Service }) {
   const intent = buyerIntent[serviceKey(service)];
   const cost = costFaq(serviceKey(service));
   const faqs = [...(cost ? [cost] : []), ...(intent?.extraFaqs ?? []), ...service.faqs];
+  const steps = service.process.length;
+  const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+  const mid = midCase;
+  const short = mid(service.short);
+  const answer = `${service.name} at ${site.shortName} is a ${steps}-step service covering ${lower(service.summary).replace(/\.$/, "")}. ${service.outcome}`;
+  const facts = [
+    `${service.deliverables.length} deliverables included as standard`,
+    `${steps}-step process, from ${lower(service.process[0].title)} to ${lower(service.process[steps - 1].title)}`,
+    ...(service.vertical === "marketing" ? marketingFacts : []),
+    ...companyFacts,
+  ];
   return (
     <>
       <PageHero
@@ -27,6 +39,8 @@ export function ServicePage({ service }: { service: Service }) {
         primary={{ href: `/book-consultation/?service=${service.slug}`, label: CTA.consultation }}
         secondary={{ href: service.vertical === "development" ? "/portfolio/" : "/case-studies/", label: CTA.work }}
       />
+
+      <AtAGlance question={`What is ${mid(service.name)} at ${site.shortName}?`} answer={answer} facts={facts} />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
@@ -67,13 +81,13 @@ export function ServicePage({ service }: { service: Service }) {
       </Section>
 
       <Section tone="mist">
-        <SectionHead eyebrow="What you get" title="What's included" />
+        <SectionHead eyebrow="What you get" title={`What does our ${short} service include?`} intro={`${service.deliverables.length} deliverables come as standard on every ${short} engagement:`} />
         <CheckList items={service.deliverables} columns={2} />
       </Section>
 
       {service.useCases && (
         <Section>
-          <SectionHead eyebrow="Use cases" title="Where this fits" />
+          <SectionHead eyebrow="Use cases" title={`Where does ${short} fit?`} intro={`${service.useCases?.length ?? 0} situations where clients most often bring us in:`} />
           <div className="grid gap-5 md:grid-cols-2">
             {service.useCases.map((u) => (
               <div key={u.title} className="rounded-[var(--radius-card)] border border-line p-6">
@@ -86,7 +100,7 @@ export function ServicePage({ service }: { service: Service }) {
       )}
 
       <Section tone={service.useCases ? "mist" : "white"}>
-        <SectionHead eyebrow="How we work" title="Our process" />
+        <SectionHead eyebrow="How we work" title={`How does our ${short} process work?`} intro={`Every project follows the same ${steps} steps, from ${lower(service.process[0].title)} to ${lower(service.process[steps - 1].title)}.`} />
         <ProcessSteps steps={service.process} />
       </Section>
 
@@ -94,7 +108,7 @@ export function ServicePage({ service }: { service: Service }) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="eyebrow mb-3 !text-amber-300">Why S N Digital Solns</p>
-            <h2 className="text-2xl font-extrabold md:text-3xl">Why businesses choose us for {service.short}</h2>
+            <h2 className="text-2xl font-extrabold md:text-3xl">Why choose {site.shortName} for {short}?</h2>
           </div>
           <ul className="space-y-4">
             {service.whyUs.map((w) => (
@@ -113,7 +127,7 @@ export function ServicePage({ service }: { service: Service }) {
       ) : null}
 
       <Section tone="mist">
-        <SectionHead eyebrow="Industries" title="Industries we serve" />
+        <SectionHead eyebrow="Industries" title={`Which industries do we serve for ${short}?`} intro={`We deliver ${short} for businesses in ${service.industries.length} sectors.`} />
         <IndustryChips slugs={service.industries} />
       </Section>
 

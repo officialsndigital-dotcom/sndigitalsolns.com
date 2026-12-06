@@ -1,8 +1,8 @@
 import { publishedCaseStudies } from "@/content/case-studies";
 import { servicesFor, verticals } from "@/content/services";
 import type { Faq, Step, Vertical } from "@/content/types";
-import { CTA, marketingStats, stats } from "@/lib/site";
-import { CaseStudyCard, CtaBand, PageHero, ProcessSteps, ServiceCard, StatsStrip } from "./blocks";
+import { companyFacts, CTA, marketingFacts, marketingStats, site, stats } from "@/lib/site";
+import { AtAGlance, CaseStudyCard, CtaBand, PageHero, ProcessSteps, ServiceCard, StatsStrip } from "./blocks";
 import { FaqSection } from "./seo";
 import { ButtonLink, Section, SectionHead } from "./ui";
 
@@ -55,6 +55,9 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
   const v = verticals[vertical];
   const list = servicesFor(vertical);
   const proof = publishedCaseStudies.filter((c) => c.vertical === vertical).slice(0, 3);
+  const steps = processes[vertical];
+  const label = { development: "software development", marketing: "digital marketing", pr: "PR" }[vertical];
+  const answer = `${site.shortName} is a ${label} partner offering ${list.length} services from one team, run through a ${steps.length}-step process that starts with ${steps[0].title.toLowerCase()} and ends with ${steps[steps.length - 1].title.toLowerCase()}.`;
   return (
     <>
       <PageHero
@@ -66,6 +69,12 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
         secondary={{ href: vertical === "development" ? "/portfolio/" : "/case-studies/", label: CTA.work }}
       />
 
+      <AtAGlance
+        question={`What do ${site.shortName}'s ${label} services cover?`}
+        answer={answer}
+        facts={[`${list.length} ${label} services`, ...(vertical === "marketing" ? marketingFacts : []), ...companyFacts]}
+      />
+
       {vertical !== "pr" && (
         <Section>
           <StatsStrip items={vertical === "development" ? stats : marketingStats} />
@@ -73,7 +82,7 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
       )}
 
       <Section tone="mist">
-        <SectionHead eyebrow="Services" title={`${v.name} services`} intro={vertical === "marketing" ? "Each service has one job. Together they cover demand, conversion and retention." : undefined} />
+        <SectionHead eyebrow="Services" title={`Which ${label} services do we offer?`} intro={vertical === "marketing" ? "Each service has one job. Together they cover demand, conversion and retention." : undefined} />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {list.map((s) => (
             <ServiceCard key={s.slug} service={s} />
@@ -82,12 +91,12 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
       </Section>
 
       <Section>
-        <SectionHead eyebrow="How we work" title="Our approach" />
+        <SectionHead eyebrow="How we work" title="How does every engagement run?" intro={`The same ${steps.length} steps, every time: ${steps.map((x) => x.title.toLowerCase()).join(", ")}.`} />
         <ProcessSteps steps={processes[vertical]} />
       </Section>
 
       <Section tone="mist">
-        <SectionHead eyebrow="Proof" title={vertical === "development" ? "Our own products" : "Related case studies"} />
+        <SectionHead eyebrow="Proof" title={vertical === "development" ? "What have we built for ourselves?" : "What results have we delivered?"} />
         {vertical === "pr" ? (
           <p className="max-w-3xl text-lg leading-relaxed text-muted">
             PR results belong to the client more than to us, and most coverage we have placed is not ours to publish. We are collecting written approvals

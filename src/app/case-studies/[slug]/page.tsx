@@ -1,7 +1,7 @@
 import Image from "@/components/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBand, PageHero, RelatedServices } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero, RelatedServices } from "@/components/blocks";
 import { CountUp } from "@/components/motion";
 import { JsonLd, pageMetadata } from "@/components/seo";
 import { CheckList, Section, SectionHead } from "@/components/ui";
@@ -31,6 +31,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         eyebrow={`${c.industry} · ${c.period}`}
         title={c.title}
         lead={c.summary}
+      />
+      <AtAGlance
+        question="What did this campaign achieve?"
+        answer={`The ${c.channels.join(" and ")} work for ${c.client} (${c.industry}) produced ${c.metrics.map((m) => `${m.label.toLowerCase()} of ${m.value}`).join(", ")} (${c.period}). ${c.summary}`}
+        facts={c.metrics.map((m) => `${m.label}: ${m.value}`)}
       />
       <Section>
         <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -168,9 +173,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             <p className="mt-3 text-sm text-muted">Each recording is a walkthrough of the live campaign dashboard the figures above are taken from.</p>
           </div>
         ) : null}
-        {c.proofs?.map((proof) => (
+        {c.proofs?.map((proof, n) => (
           <figure key={proof.src} className="mt-10">
             <Image
+              loading={n === 0 ? "eager" : "lazy"}
               src={proof.src}
               alt={proof.caption}
               width={proof.width}

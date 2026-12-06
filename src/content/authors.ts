@@ -42,4 +42,11 @@ export const authors: Record<AuthorId, Author> = {
   },
 };
 
-export const getAuthor = (id?: string): Author => authors[id === "sanjan" ? "sanjan" : "company"];
+/**
+ * Every post is bylined to the founder (company decision, 6 Dec 2026): a named,
+ * accountable author is a stronger trust signal for readers, Google and AI
+ * answers than the company name. The `sn_author` field is still read so the
+ * choice can be made per post again later.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const getAuthor = (_id?: string): Author => authors.sanjan;

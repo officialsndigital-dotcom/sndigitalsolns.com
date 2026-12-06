@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section, SectionHead } from "@/components/ui";
 import { industries, phase2Industries } from "@/content/industries";
-import { CTA } from "@/lib/site";
+import { companyFacts, CTA, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Industries We Serve",
@@ -20,6 +20,11 @@ export default function IndustriesPage() {
         title="Industries we serve"
         lead="We go deepest where we have delivered work and built products. Each page below shows the services and proof for that industry."
         primary={{ href: "/book-consultation/", label: CTA.consultation }}
+      />
+      <AtAGlance
+        question="Which industries does S N Digital Solns serve?"
+        answer={`${site.shortName} is a software, marketing and PR partner for ${industries.length} core industries: ${industries.map((i) => i.name).join(", ")}. Each industry page covers the problems we see most often there and the services and products that fit.`}
+        facts={[`${industries.length} industries with dedicated pages`, ...companyFacts]}
       />
       <Section>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

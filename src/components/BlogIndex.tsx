@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { Arrow, ButtonLink, Section } from "@/components/ui";
+import { founder } from "@/lib/site";
 import { getPostPage } from "@/lib/wp/posts";
 
 export const POSTS_PER_PAGE = 24;
@@ -51,7 +52,7 @@ function Pagination({ page, totalPages }: { page: number; totalPages: number }) 
 }
 
 export async function BlogIndex({ page }: { page: number }) {
-  const { posts, totalPages } = await getPostPage(page, POSTS_PER_PAGE);
+  const { posts, totalPages, total } = await getPostPage(page, POSTS_PER_PAGE);
   return (
     <>
       <PageHero
@@ -59,6 +60,11 @@ export async function BlogIndex({ page }: { page: number }) {
         eyebrow="Blog"
         title="Insights"
         lead="Practical guidance on building, growing and being heard."
+      />
+      <AtAGlance
+        question="What is the S N Digital Solns blog about?"
+        answer={`The S N Digital Solns blog is a library of ${total} practical guides on buying and running software, websites, marketing and PR, written by ${founder.name}, ${founder.role}. Each guide opens with a short answer and key takeaways, then explains the detail.`}
+        facts={[`${total} published guides`, `${totalPages} pages of articles, ${POSTS_PER_PAGE} per page`, "New guides published every day", `Written by ${founder.name}, ${founder.role}`]}
       />
       <Section>
         {posts.length === 0 ? (
@@ -75,13 +81,13 @@ export async function BlogIndex({ page }: { page: number }) {
         ) : (
           <>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((p) => (
+              {posts.map((p, i) => (
                 <Link key={p.slug} href={`/blog/${p.slug}/`} className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white hover:border-navy-600 hover:shadow-lg">
                   {p.image && (
                     // eslint-disable-next-line @next/next/no-img-element -- WordPress media host varies by install
                     // The generated cover art is 1200x630 (not 16:9); matching the box to that
                     // ratio lets object-cover fill it without cropping the card's edge content.
-                    <img src={p.image.url} alt={p.image.alt} loading="lazy" className="aspect-[1200/630] w-full object-cover" />
+                    <img src={p.image.url} alt={p.image.alt} width={1200} height={630} loading={i === 0 ? "eager" : "lazy"} className="aspect-[1200/630] h-auto w-full object-cover" />
                   )}
                   <div className="flex flex-1 flex-col p-6">
                     <p className="eyebrow">{p.categories[0] ?? "Article"} · {fmt(p.date)}</p>

@@ -186,3 +186,58 @@ export function CtaBand({ title, text, label = CTA.consultation, href = "/book-c
     </section>
   );
 }
+
+/**
+ * The short, quotable summary that opens a page: a direct answer, the facts
+ * behind it and, on long pages, what the page covers. AI answers and featured
+ * snippets mostly quote from the top of a page, so this is where the page's
+ * clearest statement belongs.
+ */
+export function AtAGlance({
+  question,
+  answer,
+  facts,
+  toc,
+  tocTitle = "In this article",
+}: {
+  question: string;
+  answer: string;
+  facts?: readonly string[];
+  toc?: readonly { id: string; text: string }[];
+  tocTitle?: string;
+}) {
+  return (
+    <section className="border-b border-line bg-white">
+      <div className="container-site py-10 md:py-12">
+        <div className="mx-auto max-w-3xl rounded-[var(--radius-card)] border-l-4 border-amber-500 bg-mist p-6 md:p-8">
+          <h2 className="text-xl font-extrabold tracking-tight md:text-2xl">{question}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-navy-900">{answer}</p>
+          {facts?.length ? (
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {facts.map((f) => (
+                <li key={f} className="flex gap-2 leading-relaxed text-muted">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-amber-500" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {toc?.length ? (
+            <nav aria-label={tocTitle} className="mt-6">
+              <p className="font-bold text-navy-900">{tocTitle}</p>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted">
+                {toc.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`} className="hover:text-amber-600">
+                      {t.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}

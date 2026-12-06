@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { FaqSection, JsonLd, pageMetadata } from "@/components/seo";
 import { CheckList, Section, SectionHead } from "@/components/ui";
 import { getIndustry } from "@/content/industries";
 import { getProduct, products } from "@/content/products";
 import { CTA, site } from "@/lib/site";
+import { midCase } from "@/lib/text";
 import Link from "next/link";
 
 export function generateStaticParams() {
@@ -38,11 +39,22 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         {p.attribution && <p className="mt-6 text-sm text-navy-100">{p.attribution}</p>}
       </PageHero>
 
+      <AtAGlance
+        question={`What is ${p.name}?`}
+        answer={`${p.name} is ${/^[aeiou]/i.test(p.category) ? "an" : "a"} ${midCase(p.category)} from ${site.shortName}. ${p.hero}`}
+        facts={[
+          `${p.modules.reduce((n, m) => n + m.items.length, 0)} features across ${p.modules.length} module groups`,
+          `Built for ${p.audience.length} kinds of users: ${p.audience.map((a) => a.title.toLowerCase()).join(", ")}`,
+          ...(p.facts ?? []).map((f) => `${f.label}: ${f.value}`),
+          `Offered by ${site.shortName}, founded in ${site.founded}`,
+        ]}
+      />
+
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-3">The problem</p>
-            <h2 className="text-2xl font-extrabold md:text-3xl">What {p.name} replaces</h2>
+            <h2 className="text-2xl font-extrabold md:text-3xl">What does {p.name} replace?</h2>
             <ul className="mt-6 space-y-3">
               {p.problem.map((x) => (
                 <li key={x} className="flex gap-3 leading-relaxed text-muted">
@@ -62,7 +74,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </Section>
 
       <Section tone="mist">
-        <SectionHead eyebrow="Modules" title={`What ${p.name} covers`} />
+        <SectionHead eyebrow="Modules" title={`What does ${p.name} cover?`} />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {p.modules.map((m) => (
             <div key={m.group} className="rounded-[var(--radius-card)] border border-line bg-white p-6">
@@ -78,7 +90,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </Section>
 
       <Section>
-        <SectionHead eyebrow="Who it is for" title={`Built for`} />
+        <SectionHead eyebrow="Who it is for" title={`Who is ${p.name} built for?`} />
         <div className="grid gap-5 md:grid-cols-3">
           {p.audience.map((a) => (
             <div key={a.title} className="rounded-[var(--radius-card)] border border-line p-6">
@@ -93,7 +105,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-3 !text-amber-300">Benefits</p>
-            <h2 className="text-2xl font-extrabold md:text-3xl">What changes after go-live</h2>
+            <h2 className="text-2xl font-extrabold md:text-3xl">What changes after go-live?</h2>
             <ul className="mt-6 space-y-3">
               {p.benefits.map((b) => (
                 <li key={b} className="border-l-2 border-amber-500 pl-4 text-lg text-navy-100">

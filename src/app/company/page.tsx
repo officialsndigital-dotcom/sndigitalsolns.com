@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { CtaBand, PageHero, StatsStrip } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero, StatsStrip } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section } from "@/components/ui";
+import { companyFacts, founder, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About the Company",
@@ -20,6 +21,11 @@ export default function CompanyPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Company", href: "/company/" }]} eyebrow="Company" title="S N Digital Solns Pvt. Ltd." lead="Technology. Digital Growth. Brand Visibility." />
+      <AtAGlance
+        question={`What is ${site.shortName}?`}
+        answer={`${site.name} is a software development, digital marketing and PR company founded in ${site.founded} by ${founder.name} and headquartered in CBD Belapur, Navi Mumbai. One team builds websites and software, generates demand and runs PR for clients in India and abroad.`}
+        facts={companyFacts}
+      />
       <Section>
         <StatsStrip />
       </Section>

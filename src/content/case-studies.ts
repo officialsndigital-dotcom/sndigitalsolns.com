@@ -319,7 +319,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "linkedin-outbound-four-campaigns",
     vertical: "marketing",
-    title: "Four LinkedIn Accounts: 1,086 Replies and 370 Sales Calls Booked",
+    title: "4 LinkedIn Accounts: 1,086 Replies, 370 Sales Calls",
     client: "Sanjan Sharma, Marios Dionysopoulos, Kiran Kalshetti and Diwakar Sharma",
     industry: "B2B services",
     period: "Four LinkedIn accounts",

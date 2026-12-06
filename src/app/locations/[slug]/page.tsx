@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { CtaBand, PageHero, StatsStrip } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero, StatsStrip } from "@/components/blocks";
 import { FaqSection, JsonLd, pageMetadata } from "@/components/seo";
 import { Arrow, CheckList, Section, SectionHead } from "@/components/ui";
 import { getLocation, locations } from "@/content/locations";
 import { getServiceByKey } from "@/content/services";
-import { CTA, offices, site } from "@/lib/site";
+import { companyFacts, CTA, offices, site } from "@/lib/site";
 import Link from "next/link";
 
 export function generateStaticParams() {
@@ -38,12 +38,18 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         <p className="mt-6 text-sm text-navy-100">{l.presence}</p>
       </PageHero>
 
+      <AtAGlance
+        question={`Does ${site.shortName} work with businesses in ${l.city}?`}
+        answer={`Yes. ${site.shortName} is a software development, digital marketing and PR company that serves ${l.city} businesses ${l.hasOffice ? `from its ${hq.name} ${hq.kind.toLowerCase()}` : "remotely from India"}, with ${l.services.length} services tailored to the local market. ${l.presence}`}
+        facts={[`${l.services.length} services offered in ${l.city}`, ...(l.portfolioHosts?.length ? [`${l.portfolioHosts.length} websites delivered in ${l.country}`] : []), ...companyFacts]}
+      />
+
       <Section>
         <StatsStrip />
       </Section>
 
       <Section tone="mist">
-        <SectionHead eyebrow="Services" title={`What we do for ${l.city} businesses`} />
+        <SectionHead eyebrow="Services" title={`What do we do for ${l.city} businesses?`} />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {l.services.map(({ key, angle }) => {
             const s = getServiceByKey(key);
@@ -66,7 +72,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <Section>
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <SectionHead eyebrow="Why S N Digital Solns" title={`Why ${l.city} businesses work with us`} />
+            <SectionHead eyebrow="Why S N Digital Solns" title={`Why do ${l.city} businesses work with us?`} />
             <CheckList
               items={[
                 "One team for websites and software, marketing and PR.",

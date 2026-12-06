@@ -1,13 +1,14 @@
 import Image from "@/components/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBand, PageHero, RelatedCaseStudies, RelatedServices } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero, RelatedCaseStudies, RelatedServices } from "@/components/blocks";
 import { FaqSection, pageMetadata } from "@/components/seo";
 import { Arrow, CheckList, Section, SectionHead } from "@/components/ui";
 import { getIndustry, industries } from "@/content/industries";
 import { hostOf, portfolio } from "@/content/portfolio";
 import { getProduct } from "@/content/products";
-import { CTA } from "@/lib/site";
+import { companyFacts, CTA, site } from "@/lib/site";
+import { midCase } from "@/lib/text";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -24,6 +25,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   if (!i) notFound();
   const sites = i.portfolioCategory ? portfolio.filter((p) => p.category === i.portfolioCategory) : [];
   const prods = (i.products ?? []).map(getProduct).filter((p) => p !== undefined);
+  const sector = midCase(i.name);
+  const answer = `${site.shortName} is a software, marketing and PR partner for ${sector} businesses, covering ${i.services.length} services${prods.length ? ` and ${prods.length === 1 ? "its own product" : `${prods.length} of its own products`} (${prods.map((p) => p.name).join(", ")})` : ""} built around the ${i.challenges.length} problems we see most often in the sector.`;
+  const facts = [
+    `${i.services.length} services offered to ${sector} businesses`,
+    ...(sites.length ? [`${sites.length} ${sector} websites delivered and shown below`] : []),
+    ...companyFacts,
+  ];
   return (
     <>
       <PageHero
@@ -37,11 +45,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         primary={{ href: `/book-consultation/?industry=${i.slug}`, label: CTA.consultation }}
       />
 
+      <AtAGlance question={`How does ${site.shortName} help ${sector} businesses?`} answer={answer} facts={facts} />
+
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-3">Challenges</p>
-            <h2 className="text-2xl font-extrabold md:text-3xl">What we see in {i.name.toLowerCase()}</h2>
+            <h2 className="text-2xl font-extrabold md:text-3xl">What problems do {sector} businesses face?</h2>
             <ul className="mt-6 space-y-3">
               {i.challenges.map((c) => (
                 <li key={c} className="flex gap-3 leading-relaxed text-muted">
@@ -59,7 +69,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       </Section>
 
       <Section tone="mist">
-        <RelatedServices keys={i.services} title={`Services for ${i.name.toLowerCase()} businesses`} />
+        <RelatedServices keys={i.services} title={`Which services do ${sector} businesses need?`} />
       </Section>
 
       {prods.length > 0 && (
@@ -79,16 +89,17 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       )}
 
       <Section tone={prods.length ? "mist" : "white"}>
-        <SectionHead eyebrow="Proof" title="Why work with us" />
+        <SectionHead eyebrow="Proof" title={`Why work with ${site.shortName}?`} />
         <CheckList items={i.why} />
         {sites.length > 0 && (
           <div className="mt-8">
             <p className="mb-3 font-bold">Websites we have delivered in this sector</p>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {sites.map((s) => (
+              {sites.map((s, n) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noopener nofollow" data-track="portfolio_click" className="block overflow-hidden rounded-[var(--radius-card)] border border-line bg-white hover:border-navy-600 hover:shadow-md">
                     <Image
+                      loading={n === 0 ? "eager" : "lazy"}
                       src={s.shot}
                       alt={`Home page of ${hostOf(s.url)}`}
                       width={800}

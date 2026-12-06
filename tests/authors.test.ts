@@ -10,10 +10,10 @@ test("resolves the founder byline", () => {
   assert.ok(a.bio.length > 40, "a byline needs a bio to be an expertise signal");
 });
 
-test("anything else is the company, including posts published before the field existed", () => {
+test("every post is bylined to the founder, whatever sn_author says", () => {
   for (const id of ["company", "", "nonsense", undefined]) {
     const a = getAuthor(id);
-    assert.equal(a.type, "Organization");
-    assert.equal(a.name, "S N Digital Solns");
+    assert.equal(a.type, "Person");
+    assert.equal(a.name, "Sanjan Sharma");
   }
 });

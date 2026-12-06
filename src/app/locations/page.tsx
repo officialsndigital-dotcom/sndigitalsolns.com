@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CtaBand, PageHero } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero } from "@/components/blocks";
 import { pageMetadata } from "@/components/seo";
 import { Arrow, Section, SectionHead } from "@/components/ui";
+import { companyFacts, markets, offices, site } from "@/lib/site";
 import { locations } from "@/content/locations";
-import { markets } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Locations We Serve",
@@ -15,6 +15,11 @@ export default function LocationsPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Locations", href: "/locations/" }]} eyebrow="Locations" title="Where we work" lead="Our head office is in Navi Mumbai. We work with clients across India and internationally." />
+      <AtAGlance
+        question="Where does S N Digital Solns work?"
+        answer={`${site.shortName} is headquartered in CBD Belapur, Navi Mumbai, and works with clients across India and in ${markets.length} international markets, including ${markets.slice(0, 5).join(", ")}. Each location page says plainly whether we have an office there or serve the city remotely.`}
+        facts={[`${locations.length} city pages`, `${offices.length} offices: ${offices.map((o) => `${o.name} (${o.kind.toLowerCase()})`).join(", ")}`, ...companyFacts]}
+      />
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
           {locations.map((l) => (
