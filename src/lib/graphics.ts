@@ -29,6 +29,6 @@ export const locationGraphic = (slug: string, city: string, serviceNames: string
 
 export const companyGraphic: Graphic = {
   src: "/graphics/company/three-teams.svg",
-  alt: "S N Digital Solns has three teams: Development, Marketing and PR, with the services each team delivers.",
+  alt: "S N Digital Solns, founded 2020, has 72 people in three teams (Development, Marketing and PR) and has built 417+ websites for 580+ clients.",
   caption: "Our three teams and the services each one delivers.",
 };

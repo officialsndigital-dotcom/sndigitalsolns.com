@@ -8,6 +8,8 @@ import { CTA, site } from "@/lib/site";
 import { midCase } from "@/lib/text";
 import Link from "next/link";
 import { productGraphic } from "@/lib/graphics";
+import { VideoLessons } from "@/components/VideoLessons";
+import { eratnaLessons } from "@/content/eratna-videos";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -90,6 +92,17 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           ))}
         </div>
       </Section>
+
+      {p.slug === "eratna" && (
+        <Section>
+          <SectionHead
+            eyebrow="Training videos"
+            title="How do you use eRatna? Watch the 14 training lessons"
+            intro={`eRatna has ${eratnaLessons.length} free video lessons on our YouTube channel, one for each part of the system, from getting started to GST and lab integrations.`}
+          />
+          <VideoLessons />
+        </Section>
+      )}
 
       <Section>
         <SectionHead eyebrow="Who it is for" title={`Who is ${p.name} built for?`} />

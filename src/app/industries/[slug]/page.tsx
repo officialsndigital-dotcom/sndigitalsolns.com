@@ -9,6 +9,8 @@ import { hostOf, portfolio } from "@/content/portfolio";
 import { getProduct } from "@/content/products";
 import { companyFacts, CTA, site } from "@/lib/site";
 import { midCase } from "@/lib/text";
+import { VideoLessons } from "@/components/VideoLessons";
+import { eratnaLessons } from "@/content/eratna-videos";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -85,6 +87,13 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               </span>
             </Link>
           ))}
+          {prods.some((p) => p.slug === "eratna") && (
+            <div className="mt-10">
+              <h3 className="text-xl font-extrabold text-navy-900">See eRatna in action</h3>
+              <p className="mb-5 mt-2 text-muted">Short training lessons showing the parts of eRatna jewellery and diamond businesses use most.</p>
+              <VideoLessons lessons={eratnaLessons.filter((l) => [0, 5, 6, 7].includes(l.n))} />
+            </div>
+          )}
         </Section>
       )}
 
