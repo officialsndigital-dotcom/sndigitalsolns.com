@@ -23,7 +23,7 @@ export default function LocationsPage() {
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
           {locations.map((l) => (
-            <Link key={l.slug} href={`/locations/${l.slug}/`} className="group rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600 hover:shadow-lg">
+            <Link key={l.slug} href={`/locations/${l.slug}/`} className="group rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600">
               <p className="eyebrow">{l.hasOffice ? "Head office region" : "Served remotely"} · {l.country}</p>
               <h2 className="mt-2 text-xl font-extrabold text-navy-900">{l.city}</h2>
               <p className="mt-2 text-muted">{l.intro}</p>

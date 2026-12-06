@@ -248,29 +248,6 @@ body {
   animation-delay: 0.32s;
 }
 
-/* The soft glow behind the hero drifts, so the page is never completely still. */
-@keyframes drift {
-  50% {
-    transform: translate3d(-28px, 22px, 0) scale(1.08);
-  }
-}
-.hero-glow {
-  animation: drift 18s ease-in-out infinite;
-}
-
-/* Cards lift towards the pointer. */
-.lift {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-.lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 40px -24px rgb(16 33 74 / 0.45);
-  border-color: var(--color-navy-100);
-}
-
 /* Arrows slide out of a link on hover. */
 .group:hover .arrow-slide {
   transform: translateX(4px);

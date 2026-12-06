@@ -99,7 +99,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             <p className="eyebrow mb-3">Account by account</p>
             <div className="grid gap-5 md:grid-cols-2">
               {c.accounts.map((a) => (
-                <div key={a.name} className="lift flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6">
+                <div key={a.name} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6">
                   <p className="eyebrow">{a.role}</p>
                   <h3 className="mt-1 text-xl font-extrabold text-navy-900">{a.name}</h3>
                   <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">

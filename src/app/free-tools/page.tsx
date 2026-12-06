@@ -22,7 +22,7 @@ export default function FreeToolsPage() {
       <Section>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {tools.map((t) => (
-            <Link key={t.slug} href={`/free-tools/${t.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600 hover:shadow-lg">
+            <Link key={t.slug} href={`/free-tools/${t.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600">
               <p className="eyebrow">{t.category}</p>
               <h2 className="mt-2 text-xl font-extrabold text-navy-900">{t.name}</h2>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{t.summary}</p>

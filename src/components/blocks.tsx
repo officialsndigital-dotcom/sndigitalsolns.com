@@ -28,7 +28,6 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-navy-900 text-white">
-      <div aria-hidden className="hero-glow pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-navy-700/40 blur-3xl" />
       <div className="container-site relative py-14 md:py-20">
         {crumbs && <Breadcrumbs items={crumbs} />}
         <div className="hero-in mt-6 max-w-3xl">
@@ -76,7 +75,7 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={`/${serviceKey(service)}/`}
-      className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-navy-600 hover:shadow-lg"
+      className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:border-navy-600"
     >
       <h3 className="text-lg font-extrabold text-navy-900">{service.name}</h3>
       <p className="mt-2 flex-1 leading-relaxed text-muted">{service.summary}</p>
@@ -91,7 +90,7 @@ export function CaseStudyCard({ cs }: { cs: CaseStudy }) {
   return (
     <Link
       href={`/case-studies/${cs.slug}/`}
-      className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:border-navy-600 hover:shadow-lg"
+      className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:border-navy-600"
     >
       <p className="eyebrow">{cs.industry} · {cs.period}</p>
       <h3 className="mt-2 text-lg font-extrabold leading-snug text-navy-900">{cs.title}</h3>
@@ -114,7 +113,7 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
   return (
     <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {steps.map((s, i) => (
-        <li key={s.title} className="lift rounded-[var(--radius-card)] border border-line bg-white p-5">
+        <li key={s.title} className="rounded-[var(--radius-card)] border border-line bg-white p-5">
           <span className="font-[family-name:var(--font-display)] text-3xl font-bold text-amber-500">{String(i + 1).padStart(2, "0")}</span>
           <h3 className="mt-1 text-lg font-extrabold">{s.title}</h3>
           <p className="mt-1.5 leading-relaxed text-muted">{s.text}</p>
@@ -173,7 +172,7 @@ export function CtaBand({ title, text, label = CTA.consultation, href = "/book-c
   return (
     <section className="bg-mist py-14 md:py-16">
       <div className="container-site">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-navy-800 p-8 text-white md:flex-row md:items-center md:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-card)] bg-navy-800 p-8 text-white md:flex-row md:items-center md:p-12">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold md:text-3xl">{title}</h2>
             {text && <p className="mt-2 text-navy-100">{text}</p>}
@@ -211,7 +210,7 @@ export function AtAGlance({
   return (
     <section className="border-b border-line bg-white">
       <div className="container-site py-10 md:py-12">
-        <div className="mx-auto max-w-3xl rounded-[var(--radius-card)] border-l-4 border-amber-500 bg-mist p-6 md:p-8">
+        <div className="mx-auto max-w-3xl rounded-[var(--radius-card)] bg-mist p-6 md:p-8">
           <h2 className="text-xl font-extrabold tracking-tight md:text-2xl">{question}</h2>
           <p className="mt-3 text-lg leading-relaxed text-navy-900">{answer}</p>
           {facts?.length ? (

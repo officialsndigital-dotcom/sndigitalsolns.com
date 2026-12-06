@@ -81,7 +81,7 @@ export function LeadForm({ kind, interests, defaultInterest, queryKey, calendarU
 
   if (status === "done") {
     return (
-      <div role="status" className="rounded-2xl border border-line bg-white p-6 md:p-8">
+      <div role="status" className="rounded-[var(--radius-card)] border border-line bg-white p-6 md:p-8">
         <p className="eyebrow">Step 2 of 2</p>
         <h2 className="mt-2 text-2xl font-extrabold text-navy-900">Thank you{firstName ? `, ${firstName}` : ""}. We have your details.</h2>
         {calendarUrl ? (
@@ -132,7 +132,7 @@ export function LeadForm({ kind, interests, defaultInterest, queryKey, calendarU
   const groups = [...new Set(interests.map((i) => i.group ?? ""))];
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-2xl border border-line bg-white p-6 md:p-8">
+    <form onSubmit={onSubmit} noValidate className="relative rounded-[var(--radius-card)] border border-line bg-white p-6 md:p-8">
       {calendarUrl && <p className="eyebrow mb-4">Step 1 of 2: your details</p>}
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block font-semibold">

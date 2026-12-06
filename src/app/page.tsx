@@ -72,7 +72,6 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy-900 text-white">
-        <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-navy-700/40 blur-3xl" />
         <div className="container-site relative grid gap-12 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <div>
             <p className="eyebrow mb-4 block !text-amber-300">Software development, digital marketing &amp; PR company</p>
@@ -98,7 +97,7 @@ export default function Home() {
               <li key={v}>
                 <Link
                   href={`/${v}/`}
-                  className="group flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-white/5 p-5 transition hover:border-amber-300 hover:bg-white/10"
+                  className="group flex items-center justify-between gap-4 rounded-[var(--radius-card)] border border-white/15 bg-white/5 p-5 transition hover:border-amber-300 hover:bg-white/10"
                 >
                   <span>
                     <span className="block text-sm font-bold uppercase tracking-wider text-amber-300">{verticals[v].name}</span>
@@ -170,7 +169,7 @@ export default function Home() {
           </div>
           <div className="grid gap-4">
             {proof.map((c) => (
-              <Link key={c.slug} href={`/case-studies/${c.slug}/`} className="group rounded-xl border border-white/15 bg-white/5 p-5 hover:border-amber-300">
+              <Link key={c.slug} href={`/case-studies/${c.slug}/`} className="group rounded-[var(--radius-card)] border border-white/15 bg-white/5 p-5 hover:border-amber-300">
                 <p className="text-sm text-amber-300">{c.industry}</p>
                 <p className="mt-1 text-lg font-bold">{c.title}</p>
               </Link>
@@ -186,7 +185,7 @@ export default function Home() {
         <SectionHead eyebrow="Our products" title="Software we build and run ourselves" intro="Building our own SaaS products keeps us honest about what it takes to design, ship and support software." />
         <div className="grid gap-5 md:grid-cols-2">
           {products.map((p) => (
-            <Link key={p.slug} href={`/products/${p.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 hover:border-navy-600 hover:shadow-lg">
+            <Link key={p.slug} href={`/products/${p.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 hover:border-navy-600">
               <p className="eyebrow">{p.category}</p>
               <h3 className="mt-2 text-2xl font-extrabold text-navy-900">{p.name}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-muted">{p.hero}</p>
@@ -202,7 +201,7 @@ export default function Home() {
         <SectionHead eyebrow="Industries" title="Industries we know well" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((i) => (
-            <Link key={i.slug} href={`/industries/${i.slug}/`} className="group flex items-center justify-between rounded-xl border border-line p-5 font-bold text-navy-900 hover:border-navy-600">
+            <Link key={i.slug} href={`/industries/${i.slug}/`} className="group flex items-center justify-between rounded-[var(--radius-card)] border border-line p-5 font-bold text-navy-900 hover:border-navy-600">
               {i.name}
               <span className="text-navy-600 group-hover:text-amber-600">
                 <Arrow />
@@ -263,7 +262,7 @@ export default function Home() {
       </Section>
 
       <Section tone="mist">
-        <div className="grid gap-8 rounded-2xl border border-line bg-white p-8 md:grid-cols-[1.4fr_1fr] md:items-center md:p-10">
+        <div className="grid gap-8 rounded-[var(--radius-card)] border border-line bg-white p-8 md:grid-cols-[1.4fr_1fr] md:items-center md:p-10">
           <div>
             <p className="eyebrow mb-2">Free tool</p>
             <h2 className="text-2xl font-extrabold md:text-3xl">How many leads do you need to hit your revenue target?</h2>

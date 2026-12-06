@@ -57,7 +57,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
             const s = getServiceByKey(key);
             if (!s) return null;
             return (
-              <Link key={key} href={`/${key}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600 hover:shadow-lg">
+              <Link key={key} href={`/${key}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600">
                 <h3 className="text-lg font-extrabold text-navy-900">
                   {s.name} in {l.city}
                 </h3>

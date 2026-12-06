@@ -29,7 +29,7 @@ export default function IndustriesPage() {
       <Section>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {industries.map((i) => (
-            <Link key={i.slug} href={`/industries/${i.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600 hover:shadow-lg">
+            <Link key={i.slug} href={`/industries/${i.slug}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600">
               <h2 className="text-xl font-extrabold text-navy-900">{i.name}</h2>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{i.intro}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy-700 group-hover:text-amber-600">

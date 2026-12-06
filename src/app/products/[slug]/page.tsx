@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </ul>
           </div>
           {p.facts && (
-            <dl className="grid gap-4 self-start rounded-xl border border-white/15 bg-white/5 p-6">
+            <dl className="grid gap-4 self-start rounded-[var(--radius-card)] border border-white/15 bg-white/5 p-6">
               {p.facts.map((f) => (
                 <div key={f.label}>
                   <dt className="text-sm font-bold uppercase tracking-wider text-amber-300">{f.label}</dt>
