@@ -7,6 +7,7 @@ import { RelatedPosts } from "@/components/RelatedPosts";
 import { JsonLd, pageMetadata } from "@/components/seo";
 import { site } from "@/lib/site";
 import { getPost, getPosts } from "@/lib/wp/posts";
+import { blogSeo } from "@/lib/wp/seo-meta";
 
 export async function generateStaticParams() {
   // The most recent posts are prerendered; older ones are generated on request,
@@ -18,8 +19,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const p = await getPost((await params).slug);
-  if (!p) return {};
-  return pageMetadata({ title: p.title, description: p.excerpt.slice(0, 158), path: `/blog/${p.slug}/` });
+  // notFound() here, not just in the page, so an unknown slug is a 404 rather
+  // than a 200 carrying the generic site title.
+  if (!p) notFound();
+  const seo = blogSeo(p);
+  const meta = pageMetadata({ title: seo.title, description: seo.description, path: `/blog/${p.slug}/` });
+  return seo.absoluteTitle ? { ...meta, title: { absolute: seo.title } } : meta;
 }
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -28,6 +33,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const p = await getPost((await params).slug);
   if (!p) notFound();
   const author = getAuthor(p.authorId);
+  const seo = blogSeo(p);
   return (
     <>
       <PageHero
@@ -53,7 +59,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: p.title,
-          description: p.excerpt,
+          description: seo.description,
           datePublished: p.date,
           dateModified: p.modified,
           image: p.image?.url,

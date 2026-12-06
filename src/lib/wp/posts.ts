@@ -15,6 +15,9 @@ export type Post = {
   author?: string;
   /** Which byline to show: see src/content/authors.ts. WordPress post meta. */
   authorId?: string;
+  /** Rank Math SEO title and description, when the post has them. */
+  seoTitle?: string;
+  seoDescription?: string;
   image?: { url: string; alt: string };
   categories: string[];
 };
@@ -26,7 +29,7 @@ type WpPost = {
   title: { rendered: string };
   excerpt: { rendered: string };
   content: { rendered: string };
-  meta?: { sn_author?: string };
+  meta?: { sn_author?: string; rank_math_title?: string; rank_math_description?: string };
   _embedded?: {
     author?: { name?: string }[];
     "wp:featuredmedia"?: { source_url?: string; alt_text?: string }[];
@@ -61,6 +64,8 @@ function toPost(p: WpPost): Post {
     modified: p.modified_gmt + "Z",
     author: p._embedded?.author?.[0]?.name,
     authorId: p.meta?.sn_author,
+    seoTitle: p.meta?.rank_math_title ? decode(p.meta.rank_math_title) : undefined,
+    seoDescription: p.meta?.rank_math_description ? decode(p.meta.rank_math_description) : undefined,
     image: media?.source_url ? { url: media.source_url, alt: media.alt_text ?? "" } : undefined,
     categories: (p._embedded?.["wp:term"] ?? []).flat().filter((t) => t.taxonomy === "category").map((t) => t.name),
   };
