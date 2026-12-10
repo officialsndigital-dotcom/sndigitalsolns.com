@@ -27,10 +27,6 @@ function transport() {
     host: HOST,
     port: PORT,
     secure: PORT === 465,
-    // Nodemailer greets the mail server with the machine's own hostname by default,
-    // which on the Node.js host is not a real domain name. Spam filters score a bad
-    // greeting name, and Hostinger was filing every enquiry email under Junk.
-    name: site.emailDomain,
     auth: { user: USER!, pass: process.env.SMTP_PASS! },
   });
 }
