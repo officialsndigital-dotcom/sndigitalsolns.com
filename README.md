@@ -19,7 +19,7 @@ Next.js 16 (App Router, Cache Components) + Tailwind v4. The blog reads posts fr
 | GHL_LOCATION_ID | server only | HighLevel location id of that sub-account |
 | GHL_PIPELINE_ID | server only | Optional. Opens an opportunity on this pipeline for every enquiry |
 | GHL_PIPELINE_STAGE_ID | server only | Optional. Stage the new opportunity lands in (required with GHL_PIPELINE_ID) |
-| LEAD_NOTIFY_EMAIL | server only | Optional. Mailbox that receives a copy of every enquiry. Defaults to info@sndigitalsolns.com |
+| LEAD_NOTIFY_EMAIL | server only | Optional. Comma-separated mailboxes that receive a copy of every enquiry. Defaults to info@sndigitalsolns.com,sanjan@sndigitalsolns.com |
 | SMTP_USER / SMTP_PASS | server only | Mailbox the enquiry copy is sent from, e.g. website@sndigitalsolns.com. These two are the only mail settings that must be set |
 | SMTP_HOST / SMTP_PORT | server only | Optional. Default to smtp.hostinger.com and 465 (TLS) |
 | SMTP_FROM | server only | Optional from address; defaults to SMTP_USER |

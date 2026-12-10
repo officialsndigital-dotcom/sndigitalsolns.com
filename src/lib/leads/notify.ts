@@ -6,7 +6,12 @@ import type { Lead } from "./types.ts";
 // company's own mail service and inbox, which do not change per environment.
 const HOST = process.env.SMTP_HOST ?? "smtp.hostinger.com";
 const PORT = Number(process.env.SMTP_PORT ?? 465);
-const TO = process.env.LEAD_NOTIFY_EMAIL ?? `${site.emailUser}@${site.emailDomain}`;
+// Comma-separated. The shared info@ inbox plus the founder's own inbox by default,
+// because info@ alone is not watched closely enough to catch every enquiry.
+const TO = (process.env.LEAD_NOTIFY_EMAIL ?? `${site.emailUser}@${site.emailDomain},sanjan@${site.emailDomain}`)
+  .split(",")
+  .map((a) => a.trim())
+  .filter(Boolean);
 // Hostinger's SMTP login is case sensitive, and the address is easily typed or
 // autocapitalised into capitals, which fails authentication with a bare 535.
 const USER = process.env.SMTP_USER?.trim().toLowerCase();
@@ -14,7 +19,7 @@ const USER = process.env.SMTP_USER?.trim().toLowerCase();
 export type NotifyResult = { ok: true } | { ok: false; error: string };
 
 export function smtpConfigured() {
-  return Boolean(HOST && TO && USER && process.env.SMTP_PASS);
+  return Boolean(HOST && TO.length && USER && process.env.SMTP_PASS);
 }
 
 function transport() {
@@ -22,6 +27,10 @@ function transport() {
     host: HOST,
     port: PORT,
     secure: PORT === 465,
+    // Nodemailer greets the mail server with the machine's own hostname by default,
+    // which on the Node.js host is not a real domain name. Spam filters score a bad
+    // greeting name, and Hostinger was filing every enquiry email under Junk.
+    name: site.emailDomain,
     auth: { user: USER!, pass: process.env.SMTP_PASS! },
   });
 }
