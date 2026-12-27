@@ -9,6 +9,8 @@ import { RelatedPosts } from "./RelatedPosts";
 import { FaqSection, JsonLd } from "./seo";
 import { CheckList, Section, SectionHead } from "./ui";
 import { serviceGraphic } from "@/lib/graphics";
+import { localPath, localServicesForService } from "@/content/local-services";
+import { LocalPageLinks, PortfolioStrip, ReportingAndFit, ServiceSections } from "./ServiceExtras";
 
 export function ServicePage({ service }: { service: Service }) {
   const v = verticals[service.vertical];
@@ -17,6 +19,7 @@ export function ServicePage({ service }: { service: Service }) {
   const cost = costFaq(serviceKey(service));
   const faqs = [...(cost ? [cost] : []), ...(intent?.extraFaqs ?? []), ...service.faqs];
   const steps = service.process.length;
+  const locals = localServicesForService(serviceKey(service)).map((l) => ({ href: localPath(l), label: l.h1 }));
   const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
   const mid = midCase;
   const short = mid(service.short);
@@ -86,6 +89,8 @@ export function ServicePage({ service }: { service: Service }) {
         <CheckList items={service.deliverables} columns={2} />
       </Section>
 
+      {service.sections?.length ? <ServiceSections sections={service.sections} /> : null}
+
       {service.useCases && (
         <Section>
           <SectionHead eyebrow="Use cases" title={`Where does ${short} fit?`} intro={`${service.useCases?.length ?? 0} situations where clients most often bring us in:`} />
@@ -105,6 +110,8 @@ export function ServicePage({ service }: { service: Service }) {
         <ProcessSteps steps={service.process} />
       </Section>
 
+      <ReportingAndFit reporting={service.reporting} rightFor={service.rightFor} name={short} tone="white" />
+
       <Section tone="navy">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
@@ -120,6 +127,18 @@ export function ServicePage({ service }: { service: Service }) {
           </ul>
         </div>
       </Section>
+
+      {service.portfolio ? (
+        <Section>
+          <PortfolioStrip category={service.portfolio.category} limit={service.portfolio.limit} />
+        </Section>
+      ) : null}
+
+      {locals.length ? (
+        <Section tone="mist">
+          <LocalPageLinks links={locals} />
+        </Section>
+      ) : null}
 
       {service.caseStudies?.length ? (
         <Section>
