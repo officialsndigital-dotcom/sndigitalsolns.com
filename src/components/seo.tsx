@@ -154,6 +154,16 @@ export const localBusinessJsonLd = {
   // Taken from the company's own Google Business Profile, so the coordinates
   // Google already holds for the listing and the ones the site publishes agree.
   geo: { "@type": "GeoCoordinates", latitude: 19.0160837, longitude: 73.0375251 },
+  // Same hours as the Google Business Profile (confirmed by the company 2026-12-27).
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "10:00",
+      closes: "18:00",
+    },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "14:00" },
+  ],
   areaServed: ["India", ...markets],
   sameAs: [...Object.values(site.social), site.googleBusinessProfile],
 };
