@@ -35,6 +35,8 @@ export type LocalService = {
   areas: string[];
   /** Portfolio category to show, or "all" for a mix. */
   portfolio?: "all" | "Education" | "Real Estate" | "Jewellery & Diamonds";
+  /** Published case studies to show (slugs from case-studies.ts). */
+  caseStudies?: string[];
   faqs: Faq[];
   /** Search data the page was built on, for the team (not rendered). */
   research: string;
@@ -220,6 +222,7 @@ export const localServices: LocalService[] = [
       "Same working hours as you, Monday to Saturday IST.",
     ],
     areas: mumbaiAreas,
+    caseStudies: ["kids-apparel-d2c-2025", "women-ethnic-wear-2025", "gifting-decor-2025", "beauty-personal-care-2025"],
     faqs: [
       { q: "How much does a social media agency in Mumbai charge?", a: "It depends on the number of channels, posts and videos a month, whether shoots are needed, and whether paid social is included. We agree a monthly fee after a short consultation; ad spend is paid directly to Meta or LinkedIn." },
       { q: "Which platforms should our business be on?", a: "Usually two at most to start: Instagram for consumer brands, LinkedIn for B2B, Facebook where your audience is older or local. We recommend from where your buyers spend time." },
@@ -304,6 +307,7 @@ export const localServices: LocalService[] = [
       "Ad accounts stay in your name; ad spend is paid directly to Google or Meta.",
     ],
     areas: mumbaiAreas,
+    caseStudies: ["google-ads-2025-four-accounts", "kids-apparel-d2c-2025", "premium-womenswear-2025"],
     faqs: [
       { q: "How much does a performance marketing agency in Mumbai charge?", a: "Our fee depends on the number of platforms and campaigns and how much creative and landing page work is needed. It is agreed after a consultation. Ad spend is separate and paid directly to Google or Meta." },
       { q: "What budget should we start with?", a: "Enough to get meaningful data within a few weeks for your main offer. We suggest a starting budget after looking at your market and cost per click, and scale only when the cost per lead works." },
