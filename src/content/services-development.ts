@@ -186,8 +186,8 @@ export const developmentServices: Service[] = [
     slug: "web-application-development",
     name: "Web Application Development",
     short: "Web Applications",
-    metaTitle: "Web Application Development | Portals, Dashboards & Web Apps",
-    h1: "Web Application Development",
+    metaTitle: "Web Application Development Services | Portals & Dashboards",
+    h1: "Web Application Development Services",
     metaDescription:
       "Customer portals, admin dashboards, role-based systems and API-connected web applications designed around specific business workflows.",
     outcome: "A web application that lets your customers, staff or partners do real work online, securely and without friction.",
@@ -483,8 +483,8 @@ export const developmentServices: Service[] = [
     slug: "ui-ux-design",
     name: "UI/UX Design",
     short: "UI/UX Design",
-    metaTitle: "UI/UX Design Agency | Website, App & SaaS Product Design",
-    h1: "UI/UX Design Agency",
+    metaTitle: "UI/UX Design Services & Agency | Web, App & SaaS Design",
+    h1: "UI/UX Design Services",
     metaDescription:
       "UI/UX design for websites, web applications, SaaS products, dashboards and mobile apps: user journeys, wireframes and interface design.",
     outcome: "Interfaces people understand the first time they use them, designed before a line of code is written.",
