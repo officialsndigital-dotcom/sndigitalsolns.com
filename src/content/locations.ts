@@ -39,10 +39,12 @@ export const locations: LocationPage[] = [
     city: "Mumbai",
     region: "Maharashtra",
     country: "India",
-    metaTitle: "Digital Marketing Agency & SEO Company in Mumbai",
+    // SEO, website, app, social, PR and ads each have their own Mumbai page
+    // (src/content/local-services.ts), so this one leads on digital marketing.
+    metaTitle: "Digital Marketing Agency in Mumbai | SEO, Websites, Ads & PR",
     metaDescription:
       "SEO, digital marketing, PR, website and software development for Mumbai businesses, from our head office in CBD Belapur, Navi Mumbai. Book a free call.",
-    h1: "Digital Marketing, SEO and Website Development Company in Mumbai",
+    h1: "Digital Marketing Agency in Mumbai",
     intro:
       "Mumbai businesses compete for attention in one of India's busiest markets. We help them get found on Google, generate enquiries and sales meetings, and build websites and software that convert, from our head office in Navi Mumbai.",
     presence: "Our head office is in CBD Belapur, Navi Mumbai, so we can meet Mumbai clients in person when a project needs it.",
@@ -54,6 +56,7 @@ export const locations: LocationPage[] = [
       { key: "marketing/social-media-content", angle: "Content and social media management for brands and founders." },
       { key: "development/website-development", angle: "Fast, mobile-first websites built to rank and convert." },
       { key: "marketing/b2b-lead-generation", angle: "LinkedIn and email outreach that books meetings with decision makers in India and abroad." },
+      { key: "development/mobile-app-development", angle: "Android and iOS apps with the admin panel and backend, built by a team you can meet." },
     ],
     nearby: ["Navi Mumbai", "Thane", "Andheri", "Bandra", "Powai", "Lower Parel"],
     faqs: [

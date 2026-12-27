@@ -16,7 +16,7 @@ export const mainNav: NavItem[] = [
     label: "Development",
     href: "/development/",
     groups: [
-      { title: "Build", links: serviceLinks(["development/website-development", "development/ecommerce-development", "development/mobile-app-development", "development/ui-ux-design"]) },
+      { title: "Build", links: serviceLinks(["development/website-development", "development/ecommerce-development", "development/mobile-app-development", "development/ui-ux-design", "development/website-redesign", "development/wordpress-development"]) },
       { title: "Systems", links: serviceLinks(["development/custom-software-development", "development/web-application-development", "development/saas-development", "development/crm-erp-development", "development/ai-automation", "development/api-integration"]) },
     ],
     feature: { title: "417+ websites · 74+ applications", text: "A 72-person technology team with 11+ years of combined experience.", href: "/portfolio/", cta: "View Our Portfolio" },
@@ -25,7 +25,7 @@ export const mainNav: NavItem[] = [
     label: "Marketing",
     href: "/marketing/",
     groups: [
-      { title: "Demand", links: serviceLinks(["marketing/b2b-lead-generation", "marketing/performance-marketing", "marketing/seo-aeo"]) },
+      { title: "Demand", links: serviceLinks(["marketing/b2b-lead-generation", "marketing/performance-marketing", "marketing/seo-aeo", "marketing/local-seo"]) },
       { title: "Nurture & grow", links: serviceLinks(["marketing/social-media-content", "marketing/crm-marketing-automation", "marketing/ecommerce-growth"]) },
     ],
     feature: { title: "1,086 replies from decision makers", text: "Four LinkedIn accounts, and the live dashboards behind every figure.", href: "/case-studies/linkedin-outbound-four-campaigns/", cta: "Read the case study" },

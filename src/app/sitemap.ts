@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { publishedCaseStudies } from "@/content/case-studies";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
+import { localPath, localServices } from "@/content/local-services";
 import { products } from "@/content/products";
 import { services } from "@/content/services";
 import { site } from "@/lib/site";
@@ -46,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...products.map((p) => `/products/${p.slug}/`),
     ...industries.map((i) => `/industries/${i.slug}/`),
     ...locations.map((l) => `/locations/${l.slug}/`),
+    ...localServices.map(localPath),
     ...publishedCaseStudies.map((c) => `/case-studies/${c.slug}/`),
     ...tools.filter((t) => t.status === "live").map((t) => `/free-tools/${t.slug}/`),
     ...Array.from({ length: Math.max(blogPages - 1, 0) }, (_, i) => `/blog/page/${i + 2}/`),

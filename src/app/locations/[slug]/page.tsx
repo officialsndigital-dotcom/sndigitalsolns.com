@@ -4,6 +4,7 @@ import { FaqSection, JsonLd, pageMetadata } from "@/components/seo";
 import { Arrow, CheckList, Section, SectionHead } from "@/components/ui";
 import { getLocation, locations } from "@/content/locations";
 import { getServiceByKey } from "@/content/services";
+import { localPath, localServicesFor } from "@/content/local-services";
 import { companyFacts, CTA, offices, site } from "@/lib/site";
 import Link from "next/link";
 import { locationGraphic } from "@/lib/graphics";
@@ -56,14 +57,15 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           {l.services.map(({ key, angle }) => {
             const s = getServiceByKey(key);
             if (!s) return null;
+            const local = localServicesFor(l.slug).find((x) => x.serviceKey === key);
             return (
-              <Link key={key} href={`/${key}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600">
+              <Link key={key} href={local ? localPath(local) : `/${key}/`} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 hover:border-navy-600">
                 <h3 className="text-lg font-extrabold text-navy-900">
                   {s.name} in {l.city}
                 </h3>
                 <p className="mt-2 flex-1 leading-relaxed text-muted">{angle}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy-700 group-hover:text-amber-600">
-                  About {s.short} <Arrow />
+                  {local ? local.h1 : `About ${s.short}`} <Arrow />
                 </span>
               </Link>
             );

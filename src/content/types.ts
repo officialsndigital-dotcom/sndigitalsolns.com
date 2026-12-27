@@ -29,6 +29,24 @@ export type Service = {
   related: string[];
   caseStudies?: string[];
   faqs: Faq[];
+  /** Extra page sections (types of work, what a build includes, platform notes...). */
+  sections?: ServiceSection[];
+  /** How progress is reported: what, how often, with which tools. */
+  reporting?: { intro: string; points: string[] };
+  /** "Right for you if..." list. */
+  rightFor?: string[];
+  /** Show live sites from the development portfolio (src/content/portfolio.ts). */
+  portfolio?: { category?: string; limit?: number };
+};
+
+export type ServiceSection = {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  points?: string[];
+  /** Simple two-or-more column table: first row is the header. */
+  table?: string[][];
 };
 
 export type Industry = {

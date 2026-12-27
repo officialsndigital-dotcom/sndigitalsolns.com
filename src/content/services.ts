@@ -1,11 +1,26 @@
 import { developmentServices } from "./services-development";
 import { marketingServices } from "./services-marketing";
 import { prServices } from "./services-pr";
+import { addedServices, serviceAdditions } from "./services-added";
 import type { Service, Vertical } from "./types";
 
-export const services: Service[] = [...developmentServices, ...marketingServices, ...prServices];
-
 export const serviceKey = (s: Service) => `${s.vertical}/${s.slug}`;
+
+// Layer the 2026-12-27 competitor-gap additions (services-added.ts) onto the
+// base service definitions.
+function withAdditions(s: Service): Service {
+  const a = serviceAdditions[serviceKey(s)];
+  if (!a) return s;
+  const { extraFaqs, extraRelated, ...rest } = a;
+  return {
+    ...s,
+    ...rest,
+    faqs: [...s.faqs, ...(extraFaqs ?? [])],
+    related: [...new Set([...s.related, ...(extraRelated ?? [])])],
+  };
+}
+
+export const services: Service[] = [...developmentServices, ...marketingServices, ...prServices, ...addedServices].map(withAdditions);
 
 export function getService(vertical: Vertical, slug: string) {
   return services.find((s) => s.vertical === vertical && s.slug === slug);
