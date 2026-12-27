@@ -58,7 +58,7 @@ export async function notifyByEmail(lead: Lead): Promise<NotifyResult> {
   if (!smtpConfigured()) return { ok: false, error: "SMTP not configured" };
 
   const who = `${lead.name}${lead.company ? ` (${lead.company})` : ""}`;
-  const subject = `New website enquiry: ${who}`;
+  const subject = `${lead.spam?.length ? "[Possible spam] " : ""}New website enquiry: ${who}`;
   const rows: [string, string | undefined][] = [
     ["Type", KIND_LABEL[lead.kind]],
     ["Name", lead.name],
@@ -70,6 +70,7 @@ export async function notifyByEmail(lead: Lead): Promise<NotifyResult> {
     ["Message", lead.message],
     ["Details", lead.details],
     ["Page", lead.page],
+    ["Spam check", lead.spam?.join("; ")],
     ...Object.entries(lead.attribution ?? {}).map(([k, v]) => [k, v] as [string, string]),
   ];
   const present = rows.filter((r): r is [string, string] => Boolean(r[1]));

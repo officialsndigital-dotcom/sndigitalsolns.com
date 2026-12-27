@@ -16,6 +16,10 @@ export type Lead = {
   details?: string;
   page?: string;
   attribution?: Record<string, string>;
+  /** Milliseconds between the form appearing and being sent, when the page's script sent it. */
+  elapsedMs?: number;
+  /** Why the enquiry looks like spam. Set only for suspected spam. */
+  spam?: string[];
 };
 
 export type CrmResult = { ok: true; contactId?: string } | { ok: false; error: string };

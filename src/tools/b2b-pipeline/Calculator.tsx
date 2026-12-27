@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { readAttribution, track } from "@/lib/analytics";
 import { calculate, PLANNING_ASSUMPTIONS, validate, type PipelineInput, type PipelineResult, type Stage } from "./engine";
 import { count, CURRENCIES, money, pct, type CurrencyCode } from "./format";
@@ -290,6 +290,10 @@ function Results({ input, result, currency, mode, siteUrl, consultationHref }: {
 function ReportForm({ input, result, currency, siteUrl }: { input: PipelineInput; result: PipelineResult; currency: CurrencyCode; siteUrl: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -313,6 +317,7 @@ function ReportForm({ input, result, currency, siteUrl }: { input: PipelineInput
           interest: rec.service.key,
           details: `B2B Pipeline Calculator (${currency})\n\n${reportAsText(sections)}`,
           company_url: fd.get("company_url"),
+          elapsed_ms: shownAt.current ? Date.now() - shownAt.current : undefined,
           consent: fd.get("consent") === "on",
           page: location.pathname,
           attribution: readAttribution(),
@@ -324,7 +329,7 @@ function ReportForm({ input, result, currency, siteUrl }: { input: PipelineInput
         setState("error");
         return;
       }
-      track("generate_lead", { form: "calculator", bottleneck: rec.area });
+      if (!data.held) track("generate_lead", { form: "calculator", bottleneck: rec.area });
       const { downloadReportPdf } = await import("./pdf");
       await downloadReportPdf(sections, { name, company, date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), siteUrl });
       track("tool_report_download", { tool: "b2b_pipeline" });
