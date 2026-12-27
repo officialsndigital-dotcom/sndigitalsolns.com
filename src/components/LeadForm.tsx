@@ -32,6 +32,11 @@ export function LeadForm({ kind, interests, defaultInterest, queryKey, calendarU
   const [firstName, setFirstName] = useState("");
   const [calendarUrl, setCalendarUrl] = useState(defaultCalendar);
   const interestRef = useRef<HTMLSelectElement>(null);
+  // When the form appeared, so the server can tell a person from an instant script.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (!queryKey) return;
@@ -53,6 +58,7 @@ export function LeadForm({ kind, interests, defaultInterest, queryKey, calendarU
       interest: fd.get("interest"),
       message: fd.get("message"),
       company_url: fd.get("company_url"),
+      elapsed_ms: shownAt.current ? Date.now() - shownAt.current : undefined,
       consent: fd.get("consent") === "on",
       page: location.pathname + location.search,
       attribution: readAttribution(),
@@ -67,7 +73,7 @@ export function LeadForm({ kind, interests, defaultInterest, queryKey, calendarU
         setFirstName(String(body.name ?? "").split(" ")[0]);
         setCalendarUrl(calendars?.[String(body.interest ?? "")] || defaultCalendar);
         setStatus("done");
-        track("generate_lead", { form: kind, interest: body.interest });
+        if (!data.held) track("generate_lead", { form: kind, interest: body.interest });
         return;
       }
       if (data.errors) setErrors(data.errors);

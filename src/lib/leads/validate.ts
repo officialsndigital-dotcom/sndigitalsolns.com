@@ -47,6 +47,7 @@ export function validateLead(body: unknown): Validation {
       details: str(b.details, 6000) || undefined,
       page: str(b.page, 300) || undefined,
       attribution,
+      elapsedMs: typeof b.elapsed_ms === "number" && Number.isFinite(b.elapsed_ms) && b.elapsed_ms >= 0 ? b.elapsed_ms : undefined,
     },
   };
 }

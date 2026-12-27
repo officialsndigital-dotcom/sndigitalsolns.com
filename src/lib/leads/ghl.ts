@@ -5,10 +5,16 @@ import type { CRMProvider, CrmResult, Lead } from "./types.ts";
 const BASE = "https://services.leadconnectorhq.com";
 const VERSION = "2021-07-28";
 
-const tagsFor = (lead: Lead) => ["website", `website-${lead.kind}`, ...(lead.interest ? [`interest-${lead.interest.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`] : [])];
+const tagsFor = (lead: Lead) => [
+  "website",
+  `website-${lead.kind}`,
+  ...(lead.interest ? [`interest-${lead.interest.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`] : []),
+  ...(lead.spam?.length ? ["spam-suspected"] : []),
+];
 
 export function noteFor(lead: Lead): string {
   const lines = [
+    lead.spam?.length && `Flagged as likely spam (${lead.spam.join("; ")}). Not emailed and not added to the pipeline.`,
     `Website ${lead.kind} enquiry`,
     lead.interest && `Interest: ${lead.interest}`,
     lead.company && `Company: ${lead.company}`,
@@ -72,7 +78,7 @@ export class GhlProvider implements CRMProvider {
 
       // Put the enquiry on the sales board as well, so it is worked rather than
       // sitting in the contact list. A failure here must not lose the lead.
-      if (this.pipeline) {
+      if (this.pipeline && !lead.spam?.length) {
         await this.fetcher(`${BASE}/opportunities/`, {
           method: "POST",
           headers: this.headers(),
