@@ -20,7 +20,7 @@ export default function ContactPage() {
       <AtAGlance
         question={`How do you contact ${site.shortName}?`}
         answer={`The fastest way to reach ${site.shortName} is to book a free 30 minute consultation, which is a call to discuss your requirement before any proposal. You can also call or WhatsApp ${site.phone}, or send the form below.`}
-        facts={["Free 30 minute consultation, Mon-Fri 10:00-19:00 and Sat 10:00-14:00 IST", `Phone and WhatsApp: ${site.phone}`, "Head office: CBD Belapur, Navi Mumbai", `Founded in ${site.founded}`]}
+        facts={["Office hours Mon-Fri 10:00-18:00 and Sat 10:00-14:00 IST, free 30 minute consultation", `Phone and WhatsApp: ${site.phone}`, "Head office: CBD Belapur, Navi Mumbai", `Founded in ${site.founded}`]}
       />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
