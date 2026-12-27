@@ -28,7 +28,7 @@ export const products: Product[] = [
     slug: "acadmin",
     name: "ACADMiN",
     category: "Education ERP for Schools and Colleges",
-    metaTitle: "ACADMiN | School & College Management Software",
+    metaTitle: "School Management Software & School ERP | ACADMiN",
     metaDescription:
       "ACADMiN is a cloud-based education ERP for schools and colleges: admissions, fees, attendance, examinations, NAAC support, HR, payroll, LMS and more.",
     hero: "One cloud system for admissions, academics, administration and accreditation records.",
@@ -78,7 +78,7 @@ export const products: Product[] = [
     slug: "eratna",
     name: "eRatna",
     category: "Jewellery Management Software and Diamond ERP",
-    metaTitle: "eRatna | Jewellery ERP & Diamond Inventory Software",
+    metaTitle: "Jewellery ERP, Billing & Inventory Software | eRatna",
     metaDescription:
       "eRatna is a cloud ERP for diamond and jewellery traders and manufacturers: memo, 4C inventory, Kapan yield, karigar and Tunch, multi-currency accounting.",
     hero: "Inventory, memo, manufacturing and accounts for diamond and jewellery businesses, in one cloud ERP.",

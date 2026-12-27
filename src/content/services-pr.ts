@@ -18,8 +18,8 @@ export const prServices: Service[] = [
     slug: "public-relations",
     name: "Public Relations",
     short: "Public Relations",
-    metaTitle: "Public Relations Services | Media Relations & Press Releases",
-    h1: "Public Relations Services",
+    metaTitle: "PR Agency in India | Public Relations & Media Relations",
+    h1: "PR Agency in India",
     metaDescription:
       "PR strategy, media relations, press releases and corporate profiling that build visibility and credibility with the audiences that matter to your business.",
     outcome: "Your company is visible and credible in the publications your customers, partners and investors read.",
@@ -140,8 +140,8 @@ export const prServices: Service[] = [
     slug: "influencer-marketing",
     name: "Influencer Marketing",
     short: "Influencer Marketing",
-    metaTitle: "Influencer Marketing Agency | Creator Campaigns",
-    h1: "Influencer Marketing Agency",
+    metaTitle: "Influencer Marketing Agency in India | Creator Campaigns",
+    h1: "Influencer Marketing Agency in India",
     metaDescription:
       "Influencer identification, creator outreach, campaign planning, brand collaborations and performance reporting.",
     outcome: "Creator collaborations that reach the right audience and are measured like any other campaign.",
