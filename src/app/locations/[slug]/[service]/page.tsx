@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AtAGlance, CtaBand, PageHero, ProcessSteps, RelatedServices, StatsStrip } from "@/components/blocks";
+import { AtAGlance, CtaBand, PageHero, ProcessSteps, RelatedCaseStudies, RelatedServices, StatsStrip } from "@/components/blocks";
 import { FaqSection, JsonLd, pageMetadata } from "@/components/seo";
 import { PortfolioStrip } from "@/components/ServiceExtras";
 import { Arrow, CheckList, Section, SectionHead } from "@/components/ui";
@@ -74,6 +74,12 @@ export default async function LocalServicePage({ params }: PageProps<"/locations
           <PortfolioStrip category={l.portfolio === "all" ? undefined : l.portfolio} />
         </Section>
       )}
+
+      {l.caseStudies?.length ? (
+        <Section tone="mist">
+          <RelatedCaseStudies slugs={l.caseStudies} />
+        </Section>
+      ) : null}
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-2">
